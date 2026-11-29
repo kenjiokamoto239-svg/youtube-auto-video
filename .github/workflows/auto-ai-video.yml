@@ -1938,7 +1938,7 @@ jobs:
                           continue
 
                       # 記事本文が動画テーマと同じ内容かAIで確認
-                       relevance_prompt = f"""
+                      relevance_prompt = f"""
                       あなたは動画制作のための出典確認担当者です。
 
                       次の記事が動画テーマの説明に使えるか判定してください。
