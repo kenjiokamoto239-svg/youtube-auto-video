@@ -354,8 +354,10 @@ def main():
 
         headline_only = False
 
+        headline_only = False
+
         if source == "Google News":
-            if len(summary_key) < 100:
+            if len(summary_key) < 60:
                 headline_only = True
 
             elif title_key and title_key in summary_key:
@@ -365,7 +367,7 @@ def main():
                     1
                 )
 
-                if len(remainder) < 35:
+                if len(remainder) < 25:
                     headline_only = True
 
         candidate = {
@@ -427,19 +429,24 @@ def main():
             item.get("title", "")
         )
 
-        summary = clean(
-            item.get("summary", "")
+    # ジャンル不明でもトレンド語としてニュース検索に使う
+    terms = []
+
+    for item in trends:
+        term = clean(
+            item.get("title", "")
         )
 
-        if (
-            term
-            and genre_for(term + " " + summary)
-            and term not in terms
-        ):
+        if term and term not in terms:
             terms.append(term)
 
-        if len(terms) >= 3:
+        if len(terms) >= 5:
             break
+
+    if not terms:
+        print(
+            "GOOGLE TRENDS: no search terms available"
+        )
 
     if not terms:
         print(
@@ -553,7 +560,7 @@ def main():
             if item.get("headline_only"):
                 continue
 
-            if len(summary) < 120 or not link.startswith("http"):
+            if len(summary) < 60 or not link.startswith("http"):
                 continue
 
             source_ready_candidates.append(item)
@@ -574,7 +581,7 @@ def main():
 
     recent_keys = [
         normalize(x.get("topic", ""))
-        for x in history[-14:]
+        for x in history[-7:]
         if isinstance(x, dict)
     ]
 
@@ -585,8 +592,8 @@ def main():
 
     if not available:
         raise RuntimeError(
-            "直近14件と重複しない、"
-            "出典URLと120文字以上の要約を持つテーマがありません。"
+            "直近7件と重複しない、"
+            "出典URLと60文字以上の要約を持つテーマがありません。"
             "未確認のテーマを使った動画生成は行いません。"
         )
 
@@ -759,9 +766,10 @@ def main():
         ],
 
         "selection_note": (
-            "Google Trendsは需要の発見にのみ使用。"
-            "最終テーマは要約120文字以上のGoogle Newsか、"
-            "任天堂公式の要約付き企画に限定。"
+            "Google Trendsは需要発見とニュース検索に使用。"
+            "最終テーマは60文字以上の要約とURLがあるGoogle News、"
+            "または任天堂公式の要約付き企画に限定。"
+            "重複判定は直近7件。"
             "出典要約・URLのないEvergreen fallbackは選ばない。"
             "チャンネル実績は全体中央値との相対差で評価し、"
             "同ジャンル3本未満は加点しない。"
