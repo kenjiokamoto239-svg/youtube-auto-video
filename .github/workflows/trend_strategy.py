@@ -443,8 +443,8 @@ def main():
 
     if not terms:
         print(
-            "GOOGLE TRENDS: "
-            "no classified terms; evergreen fallback will be used"
+            "GOOGLE TRENDS: no classified terms; "
+            "final selection requires a source-backed candidate"
         )
 
     news_count = 0
@@ -539,6 +539,39 @@ def main():
         candidates.values()
     )
 
+    # Google Trendsは需要の発見に使い、
+    # 最終テーマには直接採用しない。
+    # 出典要約とURLがあるGoogle Newsか公式企画だけを候補にする。
+    source_ready_candidates = []
+
+    for item in all_candidates:
+        source = str(item.get("source", ""))
+        summary = clean(item.get("summary", ""))
+        link = str(item.get("link", "") or "").strip()
+
+        if source == "Google News":
+            if item.get("headline_only"):
+                continue
+
+            if len(summary) < 120 or not link.startswith("http"):
+                continue
+
+            source_ready_candidates.append(item)
+
+        elif source == "Current topic override":
+            if len(summary) < 120:
+                continue
+
+            if not link.startswith("https://www.nintendo.com/jp/"):
+                continue
+
+            source_ready_candidates.append(item)
+
+    print(
+        "SOURCE-READY CANDIDATES:",
+        len(source_ready_candidates)
+    )
+
     recent_keys = [
         normalize(x.get("topic", ""))
         for x in history[-14:]
@@ -546,27 +579,20 @@ def main():
     ]
 
     available = [
-        x for x in all_candidates
+        x for x in source_ready_candidates
         if not is_recent(x["title"], recent_keys)
     ]
 
     if not available:
-        print(
-            "TOPIC HISTORY WARNING: "
-            "recent candidates exhausted; reuse allowed"
-        )
-        available = all_candidates
-
-    if not available:
         raise RuntimeError(
-            "動画テーマ候補を取得できませんでした。"
+            "直近14件と重複しない、"
+            "出典URLと120文字以上の要約を持つテーマがありません。"
+            "未確認のテーマを使った動画生成は行いません。"
         )
 
-    # 出典の質を優先し、ニュースの見出しだけでは勝ちにくくする
+    # 出典付きニュースを優先し、公式企画も候補として残す
     base_scores = {
-        "Google News": 1.8,
-        "Google Trends": 2.2,
-        "Evergreen fallback": 3.0,
+        "Google News": 3.8,
         "Current topic override": 4.3
     }
 
@@ -733,9 +759,10 @@ def main():
         ],
 
         "selection_note": (
-            "ジャンル不明の候補を除外。"
-            "Google Newsの見出しだけの要約は減点し、"
-            "出典要約として次工程に渡さない。"
+            "Google Trendsは需要の発見にのみ使用。"
+            "最終テーマは要約120文字以上のGoogle Newsか、"
+            "任天堂公式の要約付き企画に限定。"
+            "出典要約・URLのないEvergreen fallbackは選ばない。"
             "チャンネル実績は全体中央値との相対差で評価し、"
             "同ジャンル3本未満は加点しない。"
         )
