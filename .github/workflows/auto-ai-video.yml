@@ -3868,6 +3868,7 @@ jobs:
 
 
               grounding_source_parts = [
+           
               if article_body:
                   grounding_source_parts = [
                       article_body
