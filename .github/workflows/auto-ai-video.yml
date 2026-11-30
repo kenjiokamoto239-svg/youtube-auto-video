@@ -3865,9 +3865,6 @@ jobs:
 
           # 出典に合わせて台本を最終調整する
           if category != "ダジャレ":
-
-
-              grounding_source_parts = [
            
               if article_body:
                   grounding_source_parts = [
