@@ -1,38 +1,18 @@
 {
   "channel_id": "UCatosUXnN66EsQM2EfgPpcQ",
   "channel_title": "ああああ@    ランニング・読書・仕事で人生を変える、マラソンサブスリー目指す",
-  "updated_at_jst": "2026-11-29T22:53:40.016272+09:00",
+  "updated_at_jst": "2026-12-01T01:25:32.990552+09:00",
   "data_sources": {
     "daily_channel_analytics": "YouTube Analytics API",
     "video_metadata_and_statistics": "YouTube Data API"
   },
   "period": {
-    "start": "2026-09-30",
-    "end": "2026-11-28",
+    "start": "2026-10-02",
+    "end": "2026-11-30",
     "timezone": "Asia/Tokyo"
   },
-  "daily_data_count": 58,
+  "daily_data_count": 57,
   "daily_data": [
-    {
-      "day": "2026-09-30",
-      "views": 62,
-      "watch_minutes": 4.0,
-      "average_view_seconds": 30.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "likes": 0,
-      "comments": 0
-    },
-    {
-      "day": "2026-10-01",
-      "views": 4,
-      "watch_minutes": 0.0,
-      "average_view_seconds": 6.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "likes": 1,
-      "comments": 0
-    },
     {
       "day": "2026-10-02",
       "views": 1,
@@ -575,8 +555,8 @@
     },
     {
       "day": "2026-11-25",
-      "views": 1882,
-      "watch_minutes": 258.0,
+      "views": 1880,
+      "watch_minutes": 259.0,
       "average_view_seconds": 24.0,
       "subscribers_gained": 1,
       "subscribers_lost": 1,
@@ -592,19 +572,29 @@
       "subscribers_lost": 0,
       "likes": 1,
       "comments": 0
+    },
+    {
+      "day": "2026-11-27",
+      "views": 1010,
+      "watch_minutes": 87.0,
+      "average_view_seconds": 18.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "likes": 2,
+      "comments": 0
     }
   ],
   "comparison": {
     "comparison_available": false,
     "previous_3_days": [
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25"
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27"
     ],
     "recent_3_days": [
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28"
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30"
     ],
     "daily_views_previous_3_days": null,
     "daily_views_last_3_days": null,
@@ -623,6 +613,17 @@
       "url": "https://www.youtube.com/watch?v=ZwV_XMcBEEA"
     },
     {
+      "video_id": "Q2UeYTfJt8c",
+      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
+      "published_at": "2026-11-29T05:30:13Z",
+      "duration_iso": "PT28S",
+      "duration_seconds": 28,
+      "views": 1264,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
+    },
+    {
       "video_id": "KNaD0cxIQNg",
       "title": "40周年を迎えた国民的アニメ『ちびまる子ちゃん』には、原作者さくらももこ先生と実在の人物が",
       "published_at": "2026-11-15T16:07:32Z",
@@ -678,6 +679,17 @@
       "url": "https://www.youtube.com/watch?v=YUEgL6oBu1c"
     },
     {
+      "video_id": "Tmwt6BOi5rM",
+      "title": "MステSUPERLIVE2026』6時間生放送、54組豪華アーティスト登場",
+      "published_at": "2026-11-27T19:01:47Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
+      "views": 1034,
+      "likes": 4,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
+    },
+    {
       "video_id": "ROU98dHN1so",
       "title": "マリオのゲーム、報酬と罰則の巧みな設計で世代を超える人気",
       "published_at": "2026-11-26T22:05:37Z",
@@ -698,28 +710,6 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=a20nRYiWmy8"
-    },
-    {
-      "video_id": "weIj7wdV5dM",
-      "title": "なぜサッカーのオフサイドルールが必要なのか、それがゲームの美しさを高めているのかを解説しま",
-      "published_at": "2026-11-25T09:50:11Z",
-      "duration_iso": "PT38S",
-      "duration_seconds": 38,
-      "views": 1023,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=weIj7wdV5dM"
-    },
-    {
-      "video_id": "Tmwt6BOi5rM",
-      "title": "MステSUPERLIVE2026』6時間生放送、54組豪華アーティスト登場",
-      "published_at": "2026-11-27T19:01:47Z",
-      "duration_iso": "PT22S",
-      "duration_seconds": 22,
-      "views": 1021,
-      "likes": 4,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
     }
   ],
   "all_videos": [
@@ -735,6 +725,17 @@
       "url": "https://www.youtube.com/watch?v=ZwV_XMcBEEA"
     },
     {
+      "video_id": "Q2UeYTfJt8c",
+      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
+      "published_at": "2026-11-29T05:30:13Z",
+      "duration_iso": "PT28S",
+      "duration_seconds": 28,
+      "views": 1264,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
+    },
+    {
       "video_id": "KNaD0cxIQNg",
       "title": "40周年を迎えた国民的アニメ『ちびまる子ちゃん』には、原作者さくらももこ先生と実在の人物が",
       "published_at": "2026-11-15T16:07:32Z",
@@ -790,6 +791,17 @@
       "url": "https://www.youtube.com/watch?v=YUEgL6oBu1c"
     },
     {
+      "video_id": "Tmwt6BOi5rM",
+      "title": "MステSUPERLIVE2026』6時間生放送、54組豪華アーティスト登場",
+      "published_at": "2026-11-27T19:01:47Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
+      "views": 1034,
+      "likes": 4,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
+    },
+    {
       "video_id": "ROU98dHN1so",
       "title": "マリオのゲーム、報酬と罰則の巧みな設計で世代を超える人気",
       "published_at": "2026-11-26T22:05:37Z",
@@ -817,21 +829,10 @@
       "published_at": "2026-11-25T09:50:11Z",
       "duration_iso": "PT38S",
       "duration_seconds": 38,
-      "views": 1023,
+      "views": 1022,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=weIj7wdV5dM"
-    },
-    {
-      "video_id": "Tmwt6BOi5rM",
-      "title": "MステSUPERLIVE2026』6時間生放送、54組豪華アーティスト登場",
-      "published_at": "2026-11-27T19:01:47Z",
-      "duration_iso": "PT22S",
-      "duration_seconds": 22,
-      "views": 1021,
-      "likes": 4,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
     },
     {
       "video_id": "8aEp2tKe_7k",
@@ -843,6 +844,17 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8aEp2tKe_7k"
+    },
+    {
+      "video_id": "73owhWxBIcM",
+      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
+      "published_at": "2026-11-29T19:15:48Z",
+      "duration_iso": "PT24S",
+      "duration_seconds": 24,
+      "views": 1017,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
     },
     {
       "video_id": "s39vLR2MoF8",
@@ -889,15 +901,15 @@
       "url": "https://www.youtube.com/watch?v=A11cM79AHAI"
     },
     {
-      "video_id": "Q2UeYTfJt8c",
-      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
-      "published_at": "2026-11-29T05:30:13Z",
+      "video_id": "gW6t4VbWHP8",
+      "title": "パリオリンピック柔道女子57キロ級金メダリストの出口クリスタさんが、長野県松本市で未経験の",
+      "published_at": "2026-11-30T12:30:36Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 940,
-      "likes": 2,
+      "views": 789,
+      "likes": 4,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
+      "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
     },
     {
       "video_id": "JUgWlPUBXkE",
@@ -955,6 +967,17 @@
       "url": "https://www.youtube.com/watch?v=KBKfoTfy5jA"
     },
     {
+      "video_id": "aTyTcY6FSkY",
+      "title": "カウコン秘密解き！佐々木大光不在の世界同時配信真相",
+      "published_at": "2026-11-29T08:40:28Z",
+      "duration_iso": "PT40S",
+      "duration_seconds": 40,
+      "views": 269,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=aTyTcY6FSkY"
+    },
+    {
       "video_id": "ToRnJM0IIV0",
       "title": "有料パスでゲット！USJスペシャル・ファン・ナイトの秘密条件",
       "published_at": "2026-11-11T22:02:48Z",
@@ -975,17 +998,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=AtHzV-zPCcs"
-    },
-    {
-      "video_id": "aTyTcY6FSkY",
-      "title": "カウコン秘密解き！佐々木大光不在の世界同時配信真相",
-      "published_at": "2026-11-29T08:40:28Z",
-      "duration_iso": "PT40S",
-      "duration_seconds": 40,
-      "views": 260,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=aTyTcY6FSkY"
     },
     {
       "video_id": "K-iwyFvNchk",
@@ -1010,17 +1022,6 @@
       "url": "https://www.youtube.com/watch?v=MPXrZf26Jk0"
     },
     {
-      "video_id": "3RtQyTCOe-Y",
-      "title": "2026年、恋愛漫画の新ジャンルが登場か",
-      "published_at": "2026-11-08T15:49:26Z",
-      "duration_iso": "PT39S",
-      "duration_seconds": 39,
-      "views": 181,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=3RtQyTCOe-Y"
-    },
-    {
       "video_id": "sP9_GjXxC9s",
       "title": "時限解放の智を解き明かせ！ホブリング・クロウ奇踪録の謎",
       "published_at": "2026-11-14T17:02:54Z",
@@ -1030,17 +1031,6 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=sP9_GjXxC9s"
-    },
-    {
-      "video_id": "QmZERK6UlAI",
-      "title": "関西ジュニアのUSJステージ、細部にまでこだわりの“一瞬の輝き”",
-      "published_at": "2026-11-08T12:59:35Z",
-      "duration_iso": "PT37S",
-      "duration_seconds": 37,
-      "views": 143,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=QmZERK6UlAI"
     },
     {
       "video_id": "PmlEicZPYf4",
@@ -1063,6 +1053,17 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=UZ9jFje6thU"
+    },
+    {
+      "video_id": "Cuh2DyxvpI8",
+      "title": "イチローと満島の出会いで人生転換",
+      "published_at": "2026-11-29T04:33:37Z",
+      "duration_iso": "PT27S",
+      "duration_seconds": 27,
+      "views": 103,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
     },
     {
       "video_id": "OkC4MB7Dc9A",
@@ -1098,17 +1099,6 @@
       "url": "https://www.youtube.com/watch?v=fisq4-FV5sI"
     },
     {
-      "video_id": "f1ctisC2Mxo",
-      "title": "今日の意外な歴史：なぜ日本の国旗は朱色なのか？",
-      "published_at": "2026-11-08T06:26:39Z",
-      "duration_iso": "PT31S",
-      "duration_seconds": 31,
-      "views": 62,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=f1ctisC2Mxo"
-    },
-    {
       "video_id": "E6mRkyePFow",
       "title": "フシギバナの謎を解く！ゲームで見逃した欠点",
       "published_at": "2026-11-09T22:53:34Z",
@@ -1118,17 +1108,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=E6mRkyePFow"
-    },
-    {
-      "video_id": "Cuh2DyxvpI8",
-      "title": "イチローと満島の出会いで人生転換",
-      "published_at": "2026-11-29T04:33:37Z",
-      "duration_iso": "PT27S",
-      "duration_seconds": 27,
-      "views": 50,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
     },
     {
       "video_id": "WGm3B4wM_d8",
@@ -1180,7 +1159,7 @@
       "published_at": "2026-11-16T02:38:53Z",
       "duration_iso": "PT33S",
       "duration_seconds": 33,
-      "views": 13,
+      "views": 14,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=kxpdKEy_920"
@@ -1230,17 +1209,6 @@
       "url": "https://www.youtube.com/watch?v=Snz0U5R89t8"
     },
     {
-      "video_id": "Y6O3jc2ZG5o",
-      "title": "中退生の目から見た、驚くべき日本の習慣",
-      "published_at": "2026-11-08T06:24:34Z",
-      "duration_iso": "PT26S",
-      "duration_seconds": 26,
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Y6O3jc2ZG5o"
-    },
-    {
       "video_id": "0VGgmoIWYXY",
       "title": "星座占いはなぜ当たっているように感じるのか",
       "published_at": "2026-11-16T05:16:52Z",
@@ -1250,6 +1218,28 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=0VGgmoIWYXY"
+    },
+    {
+      "video_id": "RdQuSTzJK78",
+      "title": "あす30日は国際宇宙ステーションきぼう、東京から九州まで見れる！",
+      "published_at": "2026-11-30T09:52:07Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=RdQuSTzJK78"
+    },
+    {
+      "video_id": "4V5xgsbbrV4",
+      "title": "昔のゲームを大人になっても買いたくなる心理",
+      "published_at": "2026-11-30T02:27:29Z",
+      "duration_iso": "PT4M23S",
+      "duration_seconds": 263,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=4V5xgsbbrV4"
     },
     {
       "video_id": "saodjwypr2U",
