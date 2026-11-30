@@ -1918,6 +1918,15 @@ jobs:
 
                       article_response.raise_for_status()
 
+                      detected_encoding = article_response.apparent_encoding
+                      if detected_encoding:
+                          article_response.encoding = detected_encoding
+
+                      print(
+                          "ARTICLE TEXT ENCODING:",
+                          article_response.encoding
+                      )
+
                       parser = ArticleTextParser()
                       parser.feed(article_response.text)
 
@@ -3009,14 +3018,7 @@ jobs:
           """
               )
 
-          if rss_summary_context:
-              source_sections.append(
-                  "【複数のRSS記事から取得した要約】\n"
-                  + rss_summary_context
-              )
-
-          elif article_body:
-
+          if article_body:
               article_title = (
                   article.get("title", "")
                   if isinstance(article, dict)
@@ -3031,7 +3033,7 @@ jobs:
 
               source_sections.append(
                   f"""
-          【RSS記事の本文】
+          【取得した記事本文】
 
           記事タイトル：
           {article_title}
@@ -3044,9 +3046,16 @@ jobs:
           """
               )
 
-          if wikipedia_context:
+          elif rss_summary_context:
               source_sections.append(
-                  f"""
+                  "【複数のRSS記事から取得した要約】\n"
+                  + rss_summary_context
+              )
+
+          if not article_body and not rss_summary_context and not plan_source_summary:
+              if wikipedia_context:
+                  source_sections.append(
+                      f"""
           【Wikipediaの参考情報】
 
           {wikipedia_context}
@@ -3054,24 +3063,25 @@ jobs:
           出典URL：
           {wikipedia_source}
           """
-              )
+                  )
 
-          if europepmc_context:
-              source_sections.append(
-                  f"""
+              if europepmc_context:
+                  source_sections.append(
+                      f"""
           【Europe PMCの学術論文・抄録】
 
           {europepmc_context}
           """
-              )
-          if openalex_context:
-              source_sections.append(
-                  f"""
+                  )
+
+              if openalex_context:
+                  source_sections.append(
+                      f"""
           【OpenAlexの学術論文・抄録】
 
           {openalex_context}
           """
-              )
+                  )
           if not source_sections:
               raise RuntimeError(
                   "記事本文、RSS要約、Wikipedia、"
@@ -3858,13 +3868,25 @@ jobs:
 
 
               grounding_source_parts = [
-                  article_body,
-                  rss_summary_context,
-                  wiki_extract,
-                  wikipedia_context,
-                  openalex_context,
-                  europepmc_context
-              ]
+              if article_body:
+                  grounding_source_parts = [
+                      article_body
+                  ]
+              elif rss_summary_context:
+                  grounding_source_parts = [
+                      rss_summary_context
+                  ]
+              elif plan_source_summary:
+                  grounding_source_parts = [
+                      plan_source_summary
+                  ]
+              else:
+                  grounding_source_parts = [
+                      wiki_extract,
+                      wikipedia_context,
+                      openalex_context,
+                      europepmc_context
+                  ]
 
               grounding_source = "\n\n".join(
                   part.strip()
