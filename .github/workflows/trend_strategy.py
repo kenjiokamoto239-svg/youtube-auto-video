@@ -610,10 +610,20 @@ def main():
         )
 
         if item["source"] == "Google News":
+            summary_length = len(
+                clean(item.get("summary", ""))
+            )
+
             if item["headline_only"]:
-                score -= 0.8
+                score -= 1.0
+            elif summary_length < 120:
+                score -= 0.4
+            elif summary_length < 180:
+                score += 0.15
+            elif summary_length < 300:
+                score += 0.45
             else:
-                score += 0.6
+                score += 0.8
 
         elif len(item["summary"]) >= 120:
             score += 0.35
