@@ -26,7 +26,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+      - name: Restore long topic history
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: work/long_topic_history.json
+          key: long-topic-history-${{ github.run_id }}
+          restore-keys: |
+            long-topic-history-
       - name: Install system packages
         run: |
           sudo apt-get update
