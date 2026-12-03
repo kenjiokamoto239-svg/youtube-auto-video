@@ -1681,7 +1681,7 @@ jobs:
           # Googleニュースのリンクを配信元URLに変換して本文を取得する
           from html.parser import HTMLParser
           from html import unescape
-          from urllib.parse import urlparse
+          from urllib.parse import urlparse, parse_qs, unquote
 
           class ArticleTextParser(HTMLParser):
               def __init__(self):
@@ -1727,6 +1727,18 @@ jobs:
           def resolve_google_news_url(link):
               parsed = urlparse(link)
 
+              # Bingニュースのリダイレクト先を直接取得
+              if (
+                  parsed.hostname in ("www.bing.com", "bing.com")
+                  and parsed.path.endswith("/news/apiclick.aspx")
+              ):
+                  target_urls = parse_qs(parsed.query).get("url", [])
+
+                  if target_urls:
+                      link = unquote(target_urls[0])
+                      parsed = urlparse(link)
+
+              # Googleニュース以外は、そのまま配信元URLとして返す
               if parsed.hostname not in (
                   "news.google.com",
                   "www.news.google.com"
@@ -1862,6 +1874,14 @@ jobs:
                       "Googleニュースから配信元URLを"
                       "解決できませんでした。"
                   )
+
+              # Yahoo!ニュースの画像URLを記事URLに戻す
+              for resolved_url in found_urls:
+                  if (
+                      "news.yahoo.co.jp/articles/" in resolved_url
+                      and "/images/" in resolved_url
+                  ):
+                      return resolved_url.split("/images/", 1)[0]
 
               return found_urls[0]
 
