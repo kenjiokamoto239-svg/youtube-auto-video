@@ -856,19 +856,27 @@ jobs:
               s = re.sub(r"\n{3,}", "\n\n", s)
               return s.strip()
 
+
           def strip_prompt_leakage(s):
               s = clean_text(s)
+
               bad_patterns = [
                   r"(?i)^\s*(?:あなたは|以下の条件に従って|読み上げ用の本文だけを出力|視聴者の常識を揺さぶる|具体例を入れてください|結論を明確にしてください|ここに台本を書く|台本の構成|最重要ルール|動画ジャンル).*$",
                   r"(?i)^\s*(?:system|assistant|user)\s*[:：].*$",
-                  r"^\s*【(?:動画ジャンル|台本の構成|最重要ルール|指示|出力形式)[^】]*】\s*$",
+                  r"^\s*【[^】]*(?:動画テーマ|動画ジャンル|台本の構成|最重要ルール|参考情報|分析結果|修正前の台本|必須条件|指示|出力形式)[^】]*】\s*$",
+                  r"(?i).*(?:完成した読み上げ本文だけを出力してください|読み上げ用の本文だけを出力する|以下の条件に従って).*",
+                  r"(?i).*(?:具体例を入れてください|結論を明確にしてください|ここに台本を書く).*",
               ]
+
               lines = []
+
               for line in s.splitlines():
                   if any(re.search(p, line) for p in bad_patterns):
                       continue
                   lines.append(line)
+
               return clean_text("\n".join(lines))
+
 
                              # 4. トレンドとチャンネル実績から選ばれたテーマを使用
 
