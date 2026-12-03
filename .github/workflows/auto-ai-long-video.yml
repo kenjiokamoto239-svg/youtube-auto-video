@@ -128,6 +128,50 @@ jobs:
               datetime.timezone(datetime.timedelta(hours=9))
           ).date()
           day_number = today.toordinal()
+          HISTORY_PATH = WORK / "long_topic_history.json"
+
+          try:
+              topic_history = json.loads(
+                  HISTORY_PATH.read_text(encoding="utf-8")
+              )
+          except (FileNotFoundError, json.JSONDecodeError):
+              topic_history = []
+
+          if not isinstance(topic_history, list):
+              topic_history = []
+
+          def normalize_long_topic(value):
+              return re.sub(
+                  r"[\W_]+",
+                  "",
+                  str(value or "").casefold()
+              )
+
+          recent_topic_keys = set()
+
+          for history_item in topic_history:
+              if not isinstance(history_item, dict):
+                  continue
+
+              try:
+                  used_date = datetime.date.fromisoformat(
+                      str(history_item.get("date", ""))[:10]
+                  )
+              except ValueError:
+                  continue
+
+              age_days = (today - used_date).days
+
+              if 0 <= age_days <= 7:
+                  key = normalize_long_topic(
+                      history_item.get("topic", "")
+                  )
+                  if key:
+                      recent_topic_keys.add(key)
+
+          def is_recent_topic(value):
+              key = normalize_long_topic(value)
+              return bool(key) and key in recent_topic_keys
 
           def choose_topic_from_recent_shorts():
               feedback_path = Path("data/analytics_feedback.json")
@@ -248,7 +292,10 @@ jobs:
                           }
 
                   candidates = sorted(
-                      ranked.values(),
+                      [
+                          item for item in ranked.values()
+                          if not is_recent_topic(item["topic"])
+                      ],
                       key=lambda item: item["vph"],
                       reverse=True
                   )[:3]
@@ -276,8 +323,43 @@ jobs:
           if selected_topic:
               genre, topic = selected_topic
           else:
-              genre, topic = TOPICS[day_number % len(TOPICS)]
-              print("LONG TOPIC SOURCE: evergreen fallback")
+              eligible_topics = [
+                  item for item in TOPICS
+                  if not is_recent_topic(item[1])
+              ]
+
+              if not eligible_topics:
+                  eligible_topics = TOPICS
+                  print(
+                      "LONG TOPIC HISTORY: "
+                      "all topics used within 7 days"
+                  )
+
+              genre, topic = eligible_topics[
+                  day_number % len(eligible_topics)
+              ]
+
+              print(
+                  "LONG TOPIC SOURCE: "
+                  "history-aware evergreen fallback"
+              )
+
+          topic_history.append({
+              "date": today.isoformat(),
+              "genre": genre,
+              "topic": topic
+          })
+
+          topic_history = topic_history[-90:]
+
+          HISTORY_PATH.write_text(
+              json.dumps(
+                  topic_history,
+                  ensure_ascii=False,
+                  indent=2
+              ),
+              encoding="utf-8"
+          )
 
           print("VIDEO DATE:", today.isoformat())
           print("VIDEO GENRE:", genre)
@@ -1388,3 +1470,10 @@ jobs:
             work/background.jpg
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Save long topic history
+        if: always() && hashFiles('work/long_topic_history.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: work/long_topic_history.json
+          key: long-topic-history-${{ github.run_id }} 
