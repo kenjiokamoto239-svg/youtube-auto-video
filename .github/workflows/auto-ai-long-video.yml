@@ -678,7 +678,11 @@ jobs:
                   "文章の数が少なすぎます。台本を確認してください。"
               )
 
-          # 完全一致する重複文だけを除去し、最初の文は残す
+
+          # 重複除去前の台本を保存
+          original_script = script
+
+          # 完全一致する重複文だけを除去
           seen_sentences = set()
           unique_sentences = []
           removed_duplicate_count = 0
@@ -689,6 +693,68 @@ jobs:
                   "",
                   sentence
               )
+
+              if (
+                  len(normalized_sentence) >= 15
+                  and normalized_sentence in seen_sentences
+              ):
+                  removed_duplicate_count += 1
+                  continue
+
+              if len(normalized_sentence) >= 15:
+                  seen_sentences.add(normalized_sentence)
+
+              unique_sentences.append(sentence)
+
+          candidate_script = "".join(unique_sentences)
+
+          candidate_sentences = [
+              x.strip()
+              for x in re.split(
+                  r"(?<=[。！？])",
+                  candidate_script
+              )
+              if x.strip()
+          ]
+
+          if (
+              len(candidate_sentences) >= 12
+              and len(candidate_script) >= 1300
+          ):
+              script = candidate_script
+              sentences = candidate_sentences
+
+              print(
+                  "DUPLICATE REMOVAL: ACCEPTED",
+                  removed_duplicate_count
+              )
+
+          else:
+              script = original_script
+
+              sentences = [
+                  x.strip()
+                  for x in re.split(
+                      r"(?<=[。！？])",
+                      script
+                  )
+                  if x.strip()
+              ]
+
+              print(
+                  "DUPLICATE REMOVAL: ROLLBACK",
+                  "ORIGINAL SCRIPT RESTORED",
+                  len(script),
+                  len(sentences)
+              )
+
+          if len(sentences) < 12 or len(script) < 1300:
+              raise RuntimeError(
+                  f"元の台本も不足しています: "
+                  f"{len(script)}文字、{len(sentences)}文。"
+                  "公開を中止します。"
+              )
+
 
               if (
                   len(normalized_sentence) >= 15
