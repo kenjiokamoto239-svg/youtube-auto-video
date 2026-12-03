@@ -756,34 +756,7 @@ jobs:
               )
 
 
-              if (
-                  len(normalized_sentence) >= 15
-                  and normalized_sentence in seen_sentences
-              ):
-                  removed_duplicate_count += 1
-                  continue
 
-              if len(normalized_sentence) >= 15:
-                  seen_sentences.add(normalized_sentence)
-
-              unique_sentences.append(sentence)
-
-          if removed_duplicate_count:
-              sentences = unique_sentences
-              script = "".join(sentences)
-
-              print(
-                  "DUPLICATE SENTENCES REMOVED:",
-                  removed_duplicate_count
-              )
-
-          # 重複を除去しても長さと文数が足りる場合だけ続行
-          if len(sentences) < 12 or len(script) < 1300:
-              raise RuntimeError(
-                  f"重複文除去後の台本が不足しています: "
-                  f"{len(script)}文字、{len(sentences)}文。"
-                  "公開を中止します。"
-              )
 
           # 中身のない定型句の連続を検出
           filler_phrases = [
