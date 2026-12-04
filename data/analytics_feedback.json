@@ -1,28 +1,18 @@
 {
   "channel_id": "UCatosUXnN66EsQM2EfgPpcQ",
   "channel_title": "ああああ@    ランニング・読書・仕事で人生を変える、マラソンサブスリー目指す",
-  "updated_at_jst": "2026-12-03T13:29:21.852393+09:00",
+  "updated_at_jst": "2026-12-04T14:39:58.820277+09:00",
   "data_sources": {
     "daily_channel_analytics": "YouTube Analytics API",
     "video_metadata_and_statistics": "YouTube Data API"
   },
   "period": {
-    "start": "2026-10-04",
-    "end": "2026-12-02",
+    "start": "2026-10-05",
+    "end": "2026-12-03",
     "timezone": "Asia/Tokyo"
   },
   "daily_data_count": 58,
   "daily_data": [
-    {
-      "day": "2026-10-04",
-      "views": 4,
-      "watch_minutes": 0.0,
-      "average_view_seconds": 10.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "likes": 0,
-      "comments": 0
-    },
     {
       "day": "2026-10-05",
       "views": 188,
@@ -575,8 +565,8 @@
     },
     {
       "day": "2026-11-29",
-      "views": 1808,
-      "watch_minutes": 181.0,
+      "views": 1798,
+      "watch_minutes": 180.0,
       "average_view_seconds": 19.0,
       "subscribers_gained": 1,
       "subscribers_lost": 0,
@@ -592,19 +582,29 @@
       "subscribers_lost": 0,
       "likes": 6,
       "comments": 0
+    },
+    {
+      "day": "2026-12-01",
+      "views": 211,
+      "watch_minutes": 18.0,
+      "average_view_seconds": 13.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "likes": 1,
+      "comments": 0
     }
   ],
   "comparison": {
     "comparison_available": false,
     "previous_3_days": [
-      "2026-11-27",
       "2026-11-28",
-      "2026-11-29"
+      "2026-11-29",
+      "2026-11-30"
     ],
     "recent_3_days": [
-      "2026-11-30",
       "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-03"
     ],
     "daily_views_previous_3_days": null,
     "daily_views_last_3_days": null,
@@ -617,21 +617,10 @@
       "published_at": "2026-11-29T05:30:13Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1446,
+      "views": 1459,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
-    },
-    {
-      "video_id": "ZwV_XMcBEEA",
-      "title": "なぜ宮野真守と早見沙織が突然卒業を表明するのか？",
-      "published_at": "2026-11-09T19:33:37Z",
-      "duration_iso": "PT32S",
-      "duration_seconds": 32,
-      "views": 1315,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=ZwV_XMcBEEA"
     },
     {
       "video_id": "8Cg4q0yJWQg",
@@ -639,8 +628,8 @@
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1259,
-      "likes": 3,
+      "views": 1331,
+      "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
     },
@@ -650,7 +639,7 @@
       "published_at": "2026-11-15T16:07:32Z",
       "duration_iso": "PT29S",
       "duration_seconds": 29,
-      "views": 1140,
+      "views": 1142,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=KNaD0cxIQNg"
@@ -683,7 +672,7 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1078,
+      "views": 1096,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
@@ -700,6 +689,28 @@
       "url": "https://www.youtube.com/watch?v=BmxehDLGtqc"
     },
     {
+      "video_id": "73owhWxBIcM",
+      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
+      "published_at": "2026-11-29T19:15:48Z",
+      "duration_iso": "PT24S",
+      "duration_seconds": 24,
+      "views": 1040,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
+    },
+    {
+      "video_id": "gW6t4VbWHP8",
+      "title": "パリオリンピック柔道女子57キロ級金メダリストの出口クリスタさんが、長野県松本市で未経験の",
+      "published_at": "2026-11-30T12:30:36Z",
+      "duration_iso": "PT28S",
+      "duration_seconds": 28,
+      "views": 1032,
+      "likes": 4,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
+    },
+    {
       "video_id": "ROU98dHN1so",
       "title": "マリオのゲーム、報酬と罰則の巧みな設計で世代を超える人気",
       "published_at": "2026-11-26T22:05:37Z",
@@ -709,17 +720,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=ROU98dHN1so"
-    },
-    {
-      "video_id": "gW6t4VbWHP8",
-      "title": "パリオリンピック柔道女子57キロ級金メダリストの出口クリスタさんが、長野県松本市で未経験の",
-      "published_at": "2026-11-30T12:30:36Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1029,
-      "likes": 4,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
     }
   ],
   "all_videos": [
@@ -729,21 +729,10 @@
       "published_at": "2026-11-29T05:30:13Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1446,
+      "views": 1459,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
-    },
-    {
-      "video_id": "ZwV_XMcBEEA",
-      "title": "なぜ宮野真守と早見沙織が突然卒業を表明するのか？",
-      "published_at": "2026-11-09T19:33:37Z",
-      "duration_iso": "PT32S",
-      "duration_seconds": 32,
-      "views": 1315,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=ZwV_XMcBEEA"
     },
     {
       "video_id": "8Cg4q0yJWQg",
@@ -751,8 +740,8 @@
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1259,
-      "likes": 3,
+      "views": 1331,
+      "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
     },
@@ -762,7 +751,7 @@
       "published_at": "2026-11-15T16:07:32Z",
       "duration_iso": "PT29S",
       "duration_seconds": 29,
-      "views": 1140,
+      "views": 1142,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=KNaD0cxIQNg"
@@ -795,7 +784,7 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1078,
+      "views": 1096,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
@@ -812,6 +801,28 @@
       "url": "https://www.youtube.com/watch?v=BmxehDLGtqc"
     },
     {
+      "video_id": "73owhWxBIcM",
+      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
+      "published_at": "2026-11-29T19:15:48Z",
+      "duration_iso": "PT24S",
+      "duration_seconds": 24,
+      "views": 1040,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
+    },
+    {
+      "video_id": "gW6t4VbWHP8",
+      "title": "パリオリンピック柔道女子57キロ級金メダリストの出口クリスタさんが、長野県松本市で未経験の",
+      "published_at": "2026-11-30T12:30:36Z",
+      "duration_iso": "PT28S",
+      "duration_seconds": 28,
+      "views": 1032,
+      "likes": 4,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
+    },
+    {
       "video_id": "ROU98dHN1so",
       "title": "マリオのゲーム、報酬と罰則の巧みな設計で世代を超える人気",
       "published_at": "2026-11-26T22:05:37Z",
@@ -821,17 +832,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=ROU98dHN1so"
-    },
-    {
-      "video_id": "gW6t4VbWHP8",
-      "title": "パリオリンピック柔道女子57キロ級金メダリストの出口クリスタさんが、長野県松本市で未経験の",
-      "published_at": "2026-11-30T12:30:36Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1029,
-      "likes": 4,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
     },
     {
       "video_id": "a20nRYiWmy8",
@@ -843,17 +843,6 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=a20nRYiWmy8"
-    },
-    {
-      "video_id": "73owhWxBIcM",
-      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
-      "published_at": "2026-11-29T19:15:48Z",
-      "duration_iso": "PT24S",
-      "duration_seconds": 24,
-      "views": 1025,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
     },
     {
       "video_id": "weIj7wdV5dM",
@@ -889,17 +878,6 @@
       "url": "https://www.youtube.com/watch?v=hzUwQPazaf8"
     },
     {
-      "video_id": "A11cM79AHAI",
-      "title": "ドラクエ」の予想とは裏腹の新発表、あなたの期待を裏切る！",
-      "published_at": "2026-11-09T10:59:58Z",
-      "duration_iso": "PT24S",
-      "duration_seconds": 24,
-      "views": 972,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=A11cM79AHAI"
-    },
-    {
       "video_id": "JUgWlPUBXkE",
       "title": "USJスタッフの「こんばんは」、来年閉鎖のスパイダーマン・ザ・ライドへの特別な思い",
       "published_at": "2026-11-09T21:28:38Z",
@@ -911,23 +889,12 @@
       "url": "https://www.youtube.com/watch?v=JUgWlPUBXkE"
     },
     {
-      "video_id": "8W0a67AWcH8",
-      "title": "解説が助けるユンゲラーの説明、完全理解の鍵を握る",
-      "published_at": "2026-11-09T15:32:55Z",
-      "duration_iso": "PT38S",
-      "duration_seconds": 38,
-      "views": 494,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=8W0a67AWcH8"
-    },
-    {
       "video_id": "57dXPSIvJSA",
       "title": "YOSHIKIドラム辞退 新解釈、ファンに冷静に！",
       "published_at": "2026-11-27T05:04:56Z",
       "duration_iso": "PT29S",
       "duration_seconds": 29,
-      "views": 359,
+      "views": 360,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=57dXPSIvJSA"
@@ -938,10 +905,21 @@
       "published_at": "2026-11-22T17:06:12Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 314,
+      "views": 318,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=MevObBcdl0Q"
+    },
+    {
+      "video_id": "bPfTPk5LNTo",
+      "title": "新撰組激戦、U-NEXTでしか見られない！",
+      "published_at": "2026-12-03T22:08:57Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
+      "views": 282,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=bPfTPk5LNTo"
     },
     {
       "video_id": "aTyTcY6FSkY",
@@ -949,7 +927,7 @@
       "published_at": "2026-11-29T08:40:28Z",
       "duration_iso": "PT40S",
       "duration_seconds": 40,
-      "views": 277,
+      "views": 278,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=aTyTcY6FSkY"
@@ -1015,7 +993,7 @@
       "published_at": "2026-11-14T17:02:54Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 179,
+      "views": 180,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=sP9_GjXxC9s"
@@ -1037,7 +1015,7 @@
       "published_at": "2026-11-29T04:33:37Z",
       "duration_iso": "PT27S",
       "duration_seconds": 27,
-      "views": 127,
+      "views": 132,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
@@ -1048,7 +1026,7 @@
       "published_at": "2026-11-13T18:45:23Z",
       "duration_iso": "PT20S",
       "duration_seconds": 20,
-      "views": 104,
+      "views": 105,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=UZ9jFje6thU"
@@ -1147,7 +1125,7 @@
       "published_at": "2026-11-16T02:38:53Z",
       "duration_iso": "PT33S",
       "duration_seconds": 33,
-      "views": 14,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=kxpdKEy_920"
@@ -1158,7 +1136,7 @@
       "published_at": "2026-11-30T09:52:07Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=RdQuSTzJK78"
@@ -1208,6 +1186,17 @@
       "url": "https://www.youtube.com/watch?v=Snz0U5R89t8"
     },
     {
+      "video_id": "_Y00a2RQx0s",
+      "title": "今日の年末年始も建設現場で高知労働局長らが安全パトロール、未整備の安全マットで危機",
+      "published_at": "2026-12-02T22:45:48Z",
+      "duration_iso": "PT26S",
+      "duration_seconds": 26,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=_Y00a2RQx0s"
+    },
+    {
       "video_id": "0VGgmoIWYXY",
       "title": "星座占いはなぜ当たっているように感じるのか",
       "published_at": "2026-11-16T05:16:52Z",
@@ -1219,15 +1208,26 @@
       "url": "https://www.youtube.com/watch?v=0VGgmoIWYXY"
     },
     {
-      "video_id": "_Y00a2RQx0s",
-      "title": "今日の年末年始も建設現場で高知労働局長らが安全パトロール、未整備の安全マットで危機",
-      "published_at": "2026-12-02T22:45:48Z",
-      "duration_iso": "PT26S",
-      "duration_seconds": 26,
+      "video_id": "xeeSZXumJ9k",
+      "title": "ロケバス内で「同意」で抗議した被告、実刑4年後の心境",
+      "published_at": "2026-12-04T02:02:44Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=_Y00a2RQx0s"
+      "url": "https://www.youtube.com/watch?v=xeeSZXumJ9k"
+    },
+    {
+      "video_id": "GGMOL9uFRN8",
+      "title": "好きな人との距離を自然に縮める会話のコツ",
+      "published_at": "2026-12-03T22:15:01Z",
+      "duration_iso": "PT4M11S",
+      "duration_seconds": 251,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=GGMOL9uFRN8"
     },
     {
       "video_id": "sdTRYwcofeU",
