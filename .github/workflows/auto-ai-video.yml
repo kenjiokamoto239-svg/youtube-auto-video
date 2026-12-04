@@ -2029,12 +2029,27 @@ jobs:
                           relevance_answer
                       )
 
-                      if not relevance_answer.startswith("YES"):
+
+                      if relevance_answer.startswith("NO"):
                           print(
                               "ARTICLE REJECTED: "
-                              "動画テーマと本文の内容が異なります。"
+                              "AIがテーマとの不一致を判定しました。"
                           )
                           continue
+
+                      elif not relevance_answer.startswith("YES"):
+                          if candidate_score < 0.10:
+                              print(
+                                  "ARTICLE REJECTED: "
+                                  "関連度スコア不足"
+                              )
+                              continue
+
+                          print(
+                              "ARTICLE RELEVANCE FALLBACK: "
+                              "AI回答が不明確なため関連度スコアで採用"
+                          )
+
 
                       article = candidate
                       article["link"] = publisher_url
@@ -2164,8 +2179,27 @@ jobs:
                       summary_relevance
                   )
 
-                  if not summary_relevance.startswith("YES"):
+
+                  if summary_relevance.startswith("NO"):
+                      print(
+                          "RSS SUMMARY REJECTED: "
+                          "AIがテーマとの不一致を判定しました。"
+                      )
                       continue
+
+                  elif not summary_relevance.startswith("YES"):
+                      if summary_score < 0.10:
+                          print(
+                              "RSS SUMMARY REJECTED: "
+                              "関連度スコア不足"
+                          )
+                          continue
+
+                      print(
+                          "RSS SUMMARY RELEVANCE FALLBACK: "
+                          "AI回答が不明確なため関連度スコアで採用"
+                      )
+
 
                   title_key = re.sub(
                       r"[\W_]+",
