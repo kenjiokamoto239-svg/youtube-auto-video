@@ -47,14 +47,37 @@ jobs:
           restore-keys: |
             topic-history-
 
-      # 2. 必要なソフトをインストール
+
+      # 2. 必要なソフトを確認し、不足分だけインストール
       - name: Install system packages
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            ffmpeg \
-            fonts-noto-cjk \
-            python3-pip
+          NEED_INSTALL=false
+
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            echo "FFMPEG MISSING"
+            NEED_INSTALL=true
+          else
+            echo "FFMPEG ALREADY AVAILABLE"
+          fi
+
+          if ! command -v fc-match >/dev/null 2>&1 || \
+             ! fc-match -f '%{family}\n' 'Noto Sans CJK JP' | grep -qi 'Noto Sans CJK'; then
+            echo "NOTO CJK FONT MISSING"
+            NEED_INSTALL=true
+          else
+            echo "NOTO CJK FONT ALREADY AVAILABLE"
+          fi
+
+          if [ "$NEED_INSTALL" = "true" ]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends \
+              ffmpeg \
+              fontconfig \
+              fonts-noto-cjk
+          else
+            echo "SYSTEM PACKAGES ALREADY AVAILABLE: SKIP INSTALL"
+          fi
+
 
       - name: Set up Python
         uses: actions/setup-python@v5
