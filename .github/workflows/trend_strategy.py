@@ -128,29 +128,61 @@ GENRE_RULES["スポーツ・競技"] = [
 ]
 
 
+
 def genre_for(text):
     value = clean(text).lower()
 
-    # これらの言葉だけではジャンルを決めない
-    generic_terms = {
-        "なぜ", "理由", "実は", "仕組み",
-        "謎", "意外", "世界", "日本"
-    }
+    # ゲーム・アニメ以外のニュースを除外
+    excluded_terms = [
+        "芸能人", "タレント", "俳優", "女優",
+        "声優", "歌手", "アイドル", "芸能",
+        "政治家", "選挙", "スポーツ選手",
+        "事件", "事故", "逮捕", "犯罪",
+        "災害", "地震", "津波", "台風",
+        "火災", "避難", "戦争", "死亡",
+        "訃報", "被災", "殺人"
+    ]
 
-    scores = {
-        genre: sum(
-            1 + min(len(word), 12) / 12
-            for word in words
-            if word.lower() not in generic_terms
-            and word.lower() in value
-        )
-        for genre, words in GENRE_RULES.items()
-    }
+    if any(term in value for term in excluded_terms):
+        return None
 
-    best = max(scores, key=scores.get)
+    # 検索・採用を許可する作品の固定リスト
+    allowed_franchises = [
+        "ポケモン", "pokemon",
+        "マリオ", "スーパーマリオ", "mario",
+        "ドラゴンクエスト", "ドラクエ",
+        "ゼルダ", "ゼルダの伝説",
+        "ティアーズオブザキングダム",
+        "ワンピース", "one piece",
+        "鬼滅の刃",
+        "名探偵コナン", "コナン",
+        "naruto", "ナルト",
+        "minecraft", "マインクラフト",
+        "カービィ", "星のカービィ",
+        "スプラトゥーン",
+        "どうぶつの森",
+        "ファイナルファンタジー",
+        "ファイナルファンタジー14",
+        "モンスターハンター",
+        "ストリートファイター",
+        "ドラゴンボール",
+        "呪術廻戦",
+        "進撃の巨人",
+        "ドラえもん",
+        "クレヨンしんちゃん"
+    ]
 
-    # 分類できないテーマは不明として返す
-    return best if scores[best] > 0 else None
+    matched = [
+        term for term in allowed_franchises
+        if term in value
+    ]
+
+    if not matched:
+        return None
+
+    # 既存ワークフローとの互換性を維持
+    return "エンタメ・ゲーム"
+
 
 
 def channel_performance():
