@@ -828,6 +828,7 @@ jobs:
           from urllib.parse import quote
           from PIL import Image, ImageDraw, ImageFont
 
+
           ROOT = Path.cwd()
           WORK = ROOT / "work"
           WORK.mkdir(exist_ok=True)
