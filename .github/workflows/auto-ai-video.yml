@@ -799,7 +799,7 @@ jobs:
       # 3. 台本・音声・字幕・動画を生成
       - name: Generate video
         env:
-          OLLAMA_MODEL: qwen2.5:3b
+          OLLAMA_MODEL: qwen3:4b
         run: |
           cat > generate_video.py <<'PYTHON'
           import os
@@ -1301,7 +1301,7 @@ jobs:
 
           model = os.environ.get(
               "OLLAMA_MODEL",
-              "qwen2.5:3b"
+              "qwen3:4b"
           )
 
           
