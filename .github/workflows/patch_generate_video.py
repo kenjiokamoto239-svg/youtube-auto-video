@@ -9,23 +9,17 @@ path = Path("generate_video.py")
 if not path.exists():
     raise RuntimeError("generate_video.py が見つかりません")
 
-src = path.read_text(encoding="utf-8")
-s = src
+s = path.read_text(encoding="utf-8")
 
-# -----------------------------------------
-# 1. Qwen3の思考出力をオフにする
-# -----------------------------------------
-
+# 1. Qwen3の思考出力オフとgTTS再試行
 marker = "# --- PATCH: QWEN THINK OFF ---"
 
 if marker not in s:
     pattern = r"(?m)^(?P<indent>[ \t]*)import feedparser[ \t]*\n"
     matches = list(re.finditer(pattern, s))
 
-    if len(matches) != 1:
-        raise RuntimeError(
-            "import feedparser の位置を特定できません。変更せず終了します"
-        )
+    if not matches:
+        raise RuntimeError("import feedparser が見つかりません")
 
     insert = '''
 # --- PATCH: QWEN THINK OFF ---
@@ -80,16 +74,12 @@ _PatchGTTS.save = _patched_gtts_save
 '''
     match = matches[0]
     s = s[:match.end()] + insert + s[match.end():]
-
-    print("PATCH OK: Qwen3 thinking off and gTTS retry")
+    print("PATCH OK: Qwen3 and gTTS")
 else:
     print("PATCH SKIP: Qwen3 and gTTS already patched")
 
 
-# -----------------------------------------
-# 2. 台本からthinkタグを除去
-# -----------------------------------------
-
+# 2. thinkタグ除去
 if 're.sub(r"(?is)<think>.*?</think>", "", s)' not in s:
     pattern = (
         r'(?m)^(?P<indent>[ \t]*)def clean_text\(s\):\n'
@@ -106,49 +96,34 @@ if 're.sub(r"(?is)<think>.*?</think>", "", s)' not in s:
     s, count = re.subn(pattern, replacement, s, count=1)
 
     if count != 1:
-        raise RuntimeError(
-            "clean_text の修正位置を特定できません。変更せず終了します"
-        )
+        raise RuntimeError("clean_text の修正位置が見つかりません")
 
     print("PATCH OK: remove think tags")
 else:
-    print("PATCH SKIP: think tag removal already exists")
+    print("PATCH SKIP: think tags already removed")
 
 
-# -----------------------------------------
-# 3. 音声速度を1.20倍に変更
-# -----------------------------------------
-
+# 3. 音声速度を1.20倍にする
 speed_pattern = r"(?m)^([ \t]*)SPEED = 1\.50[ \t]*$"
-s, speed_count = re.subn(
+
+s, count = re.subn(
     speed_pattern,
     r"\g<1>SPEED = 1.20",
     s,
     count=1
 )
 
-if speed_count == 1:
+if count == 1:
     print("PATCH OK: voice speed 1.20")
 elif "SPEED = 1.20" in s:
     print("PATCH SKIP: voice speed already 1.20")
 else:
-    raise RuntimeError(
-        "SPEED = 1.50 が見つかりません。変更せず終了します"
-    )
+    raise RuntimeError("音声速度の変更位置が見つかりません")
 
 
-# -----------------------------------------
-# 4. 構文検査してから保存
-# -----------------------------------------
-
-try:
-    ast.parse(s)
-except SyntaxError as error:
-    raise RuntimeError(
-        "構文検査に失敗。元のファイルは変更していません"
-    ) from error
-
+# 4. 構文検査して保存
+ast.parse(s)
 path.write_text(s, encoding="utf-8")
 
-print("PATCH WRITTEN: generate_video.py")
+print("PATCH WRITTEN")
 print("PATCH CHECK: Python syntax OK")
