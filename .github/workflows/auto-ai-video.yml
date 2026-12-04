@@ -7094,6 +7094,7 @@ jobs:
           print("SIZE:", VIDEO_FILE.stat().st_size)
           PYTHON
 
+          python .github/workflows/patch_generate_video.py
           python generate_video.py
 
       # 4. YouTubeへ限定公開でアップロードしてから公開
