@@ -3586,8 +3586,8 @@ jobs:
                   if len(text) < 70:
                       issues.append("内容が短すぎます。")
 
-                  if len(text) > 330:
-                      issues.append("330文字以内に短縮してください。")
+                  if len(text) > 149:
+                      issues.append("150文字未満に短縮してください。")
 
                   if len(re.findall(r"[。！？!?]", text)) < 3:
                       issues.append(
@@ -3605,9 +3605,9 @@ jobs:
                       "説明が不足しています。具体的な事実や情報を補ってください。"
                   )
 
-              if len(text) > 280:
+              if len(text) > 149:
                   issues.append(
-                      "280文字以内に短縮してください。"
+                      "150文字未満に短縮してください。"
                   )
 
               # 文章数
@@ -3689,7 +3689,7 @@ jobs:
           best_score = len(quality_issues)
 
           # 無意味な修正の繰り返しを防ぐ
-          while quality_issues and repair_count < 8:
+          while quality_issues and repair_count < 2:
 
               repair_count += 1
 
@@ -3736,8 +3736,9 @@ jobs:
               ・自然で読みやすい日本語にする
               ・タイトル、説明文、ハッシュタグを混ぜない
               ・制作指示を台本に混ぜない
-              ・完成台本は180〜240文字にする
-              ・280文字を絶対に超えない
+              ・完成台本は130〜145文字にする
+              ・150文字以上は絶対に出力しない
+              ・説明を増やすより、重要な事実を厳選する
               ・文字数を削るために重要な情報や根拠を省略しない
               ・長い説明や重複表現を削り、短く自然な文章にする
               ・結論ではテーマに対する立場を明確に言い切る
@@ -3759,7 +3760,7 @@ jobs:
                       "stream": False,
                       "options": {
                       "temperature": 0.25,
-                      "num_predict": 1024
+                      "num_predict": 256
                       }
                   },
                   timeout=900
@@ -3851,10 +3852,10 @@ jobs:
 
           
           
-          # 280文字を超えた場合はAIに段階的に短縮させる
-          for attempt in range(1, 7):
+          # 150文字以上の場合だけ、最大2回短縮する
+          for attempt in range(1, 3):
 
-              if len(script) <= 280:
+              if len(script) < 150:
                   break
 
               print(
@@ -3865,20 +3866,19 @@ jobs:
               )
 
               shorten_prompt = f"""
-              次の台本を必ず280文字以内に短縮してください。
+              次の台本を130〜145文字に短縮してください。
 
               【最優先条件】
-              ・280文字を絶対に超えない
+              ・150文字以上は絶対に出力しない
               ・読み上げる本文だけを出力する
-              ・冒頭、具体的な説明、結論を残す
-              ・重要な事実は1つか2つに絞る
+              ・重要な事実を1つか2つに絞る
+              ・冒頭の引きと結論を残す
               ・重複した説明や余分な表現を削る
               ・新しい情報を作らない
               ・自然な日本語にする
-              ・短くても意味が通る文章にする
 
               現在の文字数は{len(script)}文字です。
-              必ず280文字以内にしてください。
+              145文字以内にしてください。
 
               【現在の台本】
               {script}
@@ -3893,7 +3893,7 @@ jobs:
                           "stream": False,
                           "options": {
                               "temperature": 0.1,
-                              "num_predict": 512
+                              "num_predict": 256
                           }
                       },
                       timeout=900
@@ -3932,7 +3932,7 @@ jobs:
                       str(error)
                   )
 
-          # 最終確認。280文字を超えた台本は投稿しない
+          # 150文字以上の台本は公開しない
           final_script_length = len(script)
 
           print(
@@ -3940,7 +3940,7 @@ jobs:
               final_script_length
           )
 
-          if final_script_length > 280:
+          if final_script_length >= 150:
               raise RuntimeError(
                   "台本の短縮に失敗しました。"
                   f"最終文字数: {final_script_length}"
@@ -4031,8 +4031,8 @@ jobs:
               ・事実を最低1つ含める
               ・事実を説明する文章は原文の意味を変えない
               ・冒頭は興味を引く疑問や意外性を残す
-              ・180〜240文字を目安にする
-              ・280文字を超えない
+              ・130〜145文字にする
+              ・150文字以上は絶対に出力しない
               ・自然でテンポのよい日本語にする
               ・59秒以内で読み上げられる長さにする
 
@@ -4098,9 +4098,9 @@ jobs:
                       )
 
 
-              if len(grounded_script) > 280:
+              if len(grounded_script) >= 150:
                   raise RuntimeError(
-                      "出典に合わせた台本が280文字を超えました。"
+                      "出典確認後の台本が150文字未満になりませんでした。"
                       "公開を中止します。"
                   )
 
@@ -4136,7 +4136,8 @@ jobs:
                   ・2文の場合は、1文目で具体的な引きと主張、2文目で根拠と結論をまとめる
                   ・制作指示、見出し、テンプレート、ラベルを出力しない
                   ・読み上げ本文だけを出力する
-                  ・280文字以内
+                  ・130〜145文字にする
+                  ・150文字以上は絶対に出力しない
                   ・条件を満たせない場合は「出典不足」とだけ出力する
 
                   【参考情報】
@@ -4192,7 +4193,7 @@ jobs:
                       )
                       break
 
-                  if len(grounded_candidate) > 280:
+                  if len(grounded_candidate) >= 150:
                       print(
                           "GROUNDED SCRIPT REPAIR: "
                           "over 280 characters"
