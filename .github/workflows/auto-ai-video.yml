@@ -819,6 +819,14 @@ jobs:
           print("RSS候補数:", len(articles))
           PYTHON
 
+      # Ollamaモデルを前回の実行から復元
+      - name: Restore Ollama model cache
+        id: ollama-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen3-4b-${{ runner.os }}-v1 
+
       # 3. 台本・音声・字幕・動画を生成
       - name: Generate video
         env:
@@ -7153,6 +7161,14 @@ jobs:
 
           python .github/workflows/patch_generate_video.py
           python generate_video.py
+
+      # Ollamaモデルを次回用に保存
+      - name: Save Ollama model cache
+        if: success() && steps.ollama-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen3-4b-${{ runner.os }}-v1
 
       # 4. YouTubeへ限定公開でアップロードしてから公開
       - name: Upload and publish to YouTube
