@@ -453,38 +453,40 @@ def main():
 
     print("GOOGLE TRENDS ITEMS:", len(trends))
 
-    # ジャンルを判定できるトレンドだけニュース検索に使う
-    terms = []
 
-    for item in trends:
-        term = clean(
-            item.get("title", "")
-        )
+    # 固定作品リストから検索語を作成
+    # Google Trendsの芸能・事件トレンドには依存しない
+    fixed_search_terms = [
+        "ポケモン",
+        "マリオ",
+        "ドラゴンクエスト",
+        "ゼルダの伝説",
+        "ワンピース",
+        "鬼滅の刃",
+        "名探偵コナン",
+        "NARUTO",
+        "Minecraft",
+        "星のカービィ",
+        "スプラトゥーン",
+        "どうぶつの森",
+        "ファイナルファンタジー",
+        "モンスターハンター",
+        "ドラゴンボール",
+        "呪術廻戦",
+        "進撃の巨人",
+        "ドラえもん",
+        "クレヨンしんちゃん"
+    ]
 
-    # ジャンル不明でもトレンド語としてニュース検索に使う
-    terms = []
+    # 毎回すべての作品を検索するのではなく、
+    # 固定リストから順番に候補を検索する
+    terms = fixed_search_terms[:]
 
-    for item in trends:
-        term = clean(
-            item.get("title", "")
-        )
+    print(
+        "FIXED FRANCHISE SEARCH TERMS:",
+        len(terms)
+    )
 
-        if term and term not in terms:
-            terms.append(term)
-
-        if len(terms) >= 5:
-            break
-
-    if not terms:
-        print(
-            "GOOGLE TRENDS: no search terms available"
-        )
-
-    if not terms:
-        print(
-            "GOOGLE TRENDS: no classified terms; "
-            "final selection requires a source-backed candidate"
-        )
 
     news_count = 0
 
