@@ -1,70 +1,154 @@
+
 import ast
 import re
+import time
 from pathlib import Path
 
 path = Path("generate_video.py")
+
+if not path.exists():
+    raise RuntimeError("generate_video.py が見つかりません")
+
 src = path.read_text(encoding="utf-8")
 s = src
 
+# -----------------------------------------
+# 1. Qwen3の思考出力をオフにする
+# -----------------------------------------
 
-def rep(label, old, new, regex=False):
-    global s
-    found = len(re.findall(old, s, flags=re.M)) if regex else s.count(old)
-    if found == 0:
-        print("PATCH SKIP (not found):", label)
-        return
-    if regex:
-        s = re.sub(old, lambda m: new, s, count=1, flags=re.M)
-    else:
-        s = s.replace(old, new)
-    print("PATCH OK:", label)
+marker = "# --- PATCH: QWEN THINK OFF ---"
 
+if marker not in s:
+    pattern = r"(?m)^(?P<indent>[ \t]*)import feedparser[ \t]*\n"
+    matches = list(re.finditer(pattern, s))
 
-HELPER = '''# --- patched: Qwen3 thinking off / gTTS retry ---
-_orig_post = requests.post
-def _post(url, *a, **kw):
-    j = kw.get("json")
-    if "11434/api/generate" in str(url) and isinstance(j, dict):
-        j.setdefault("think", False)
-    return _orig_post(url, *a, **kw)
-requests.post = _post
+    if len(matches) != 1:
+        raise RuntimeError(
+            "import feedparser の位置を特定できません。変更せず終了します"
+        )
 
-from gtts import gTTS as _GTTS
-_orig_save = _GTTS.save
-def _save(self, savefile):
-    for k in range(4):
+    insert = '''
+# --- PATCH: QWEN THINK OFF ---
+from gtts import gTTS as _PatchGTTS
+
+_original_requests_post = requests.post
+
+def _patched_requests_post(url, *args, **kwargs):
+    payload = kwargs.get("json")
+
+    if (
+        "11434/api/generate" in str(url)
+        and isinstance(payload, dict)
+    ):
+        payload = dict(payload)
+        payload["think"] = False
+        kwargs["json"] = payload
+
+    return _original_requests_post(url, *args, **kwargs)
+
+requests.post = _patched_requests_post
+
+# --- PATCH: GTTS RETRY ---
+_original_gtts_save = _PatchGTTS.save
+
+def _patched_gtts_save(self, savefile):
+    for attempt in range(4):
         try:
-            return _orig_save(self, savefile)
-        except Exception as e:
-            if k == 3:
+            return _original_gtts_save(self, savefile)
+        except Exception as error:
+            try:
+                Path(savefile).unlink(missing_ok=True)
+            except Exception:
+                pass
+
+            if attempt == 3:
                 raise
-            print("TTS RETRY:", k + 1, str(e)[:100])
-            time.sleep(5 * (k + 1))
-_GTTS.save = _save
-# --- end patch ---
 
+            wait = 5 * (attempt + 1)
+            print(
+                "GTTS RETRY:",
+                attempt + 1,
+                "/ 3",
+                str(error)[:150],
+                "WAIT:",
+                wait
+            )
+            time.sleep(wait)
+
+_PatchGTTS.save = _patched_gtts_save
+# --- PATCH END ---
 '''
+    match = matches[0]
+    s = s[:match.end()] + insert + s[match.end():]
 
-rep("model default", '"qwen2.5:3b"', '"qwen3:4b"')
-rep("think off + tts retry", "ROOT = Path.cwd()\n", HELPER + "ROOT = Path.cwd()\n")
-rep(
-    "strip think tags",
-    'def clean_text(s):\n    s = str(s or "")\n',
-    'def clean_text(s):\n    s = str(s or "")\n'
-    '    s = re.sub(r"(?is)<think>.*?</think>", "", s)\n',
+    print("PATCH OK: Qwen3 thinking off and gTTS retry")
+else:
+    print("PATCH SKIP: Qwen3 and gTTS already patched")
+
+
+# -----------------------------------------
+# 2. 台本からthinkタグを除去
+# -----------------------------------------
+
+if 're.sub(r"(?is)<think>.*?</think>", "", s)' not in s:
+    pattern = (
+        r'(?m)^(?P<indent>[ \t]*)def clean_text\(s\):\n'
+        r'(?P=indent)[ \t]+s = str\(s or ""\)\n'
+    )
+
+    replacement = (
+        lambda m:
+        m.group(0)
+        + m.group("indent")
+        + '    s = re.sub(r"(?is)<think>.*?</think>", "", s)\n'
+    )
+
+    s, count = re.subn(pattern, replacement, s, count=1)
+
+    if count != 1:
+        raise RuntimeError(
+            "clean_text の修正位置を特定できません。変更せず終了します"
+        )
+
+    print("PATCH OK: remove think tags")
+else:
+    print("PATCH SKIP: think tag removal already exists")
+
+
+# -----------------------------------------
+# 3. 音声速度を1.20倍に変更
+# -----------------------------------------
+
+speed_pattern = r"(?m)^([ \t]*)SPEED = 1\.50[ \t]*$"
+s, speed_count = re.subn(
+    speed_pattern,
+    r"\g<1>SPEED = 1.20",
+    s,
+    count=1
 )
-rep(
-    "skip paper search when article exists",
-    r"^if True:$",
-    "if not article_body and not rss_summary_context and not plan_source_summary:",
-    regex=True,
-)
-rep("voice speed", "SPEED = 1.50", "SPEED = 1.20")
+
+if speed_count == 1:
+    print("PATCH OK: voice speed 1.20")
+elif "SPEED = 1.20" in s:
+    print("PATCH SKIP: voice speed already 1.20")
+else:
+    raise RuntimeError(
+        "SPEED = 1.50 が見つかりません。変更せず終了します"
+    )
+
+
+# -----------------------------------------
+# 4. 構文検査してから保存
+# -----------------------------------------
 
 try:
     ast.parse(s)
-except SyntaxError as e:
-    print("PATCH ABORTED (syntax error), original kept:", e)
-else:
-    path.write_text(s, encoding="utf-8")
-    print("PATCH WRITTEN")
+except SyntaxError as error:
+    raise RuntimeError(
+        "構文検査に失敗。元のファイルは変更していません"
+    ) from error
+
+path.write_text(s, encoding="utf-8")
+
+print("PATCH WRITTEN: generate_video.py")
+print("PATCH CHECK: Python syntax OK")
