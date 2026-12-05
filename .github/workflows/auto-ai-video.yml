@@ -4323,14 +4323,34 @@ jobs:
                   print("FACT CHECK RETRY ISSUE:", issue)
 
               # 台本の文章をプログラム側で抽出する
-              script_quote_candidates = [
-                  clean_text(part)
-                  for part in re.split(
-                      r"(?<=[。！？!?])",
-                      script
-                  )
-                  if 10 <= len(clean_text(part)) <= 120
-              ]
+              script_quote_candidates = []
+
+              # 句読点で分割する
+              script_blocks = re.split(
+                  r"(?<=[。！？!?、])",
+                  script
+              )
+
+              for block in script_blocks:
+                  part = clean_text(block)
+
+                  if len(part) < 10:
+                      continue
+
+                  if len(part) <= 120:
+                      script_quote_candidates.append(part)
+                  else:
+                      # 長い文章も100文字単位で候補化
+                      for start in range(0, len(part), 100):
+                          chunk = part[start:start + 100].strip()
+
+                          if len(chunk) >= 10:
+                              script_quote_candidates.append(chunk)
+
+              # 重複を除去
+              script_quote_candidates = list(
+                  dict.fromkeys(script_quote_candidates)
+              )
 
               
               # 出典の文章を段落・文単位で抽出する
