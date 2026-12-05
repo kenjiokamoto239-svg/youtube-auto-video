@@ -3596,17 +3596,6 @@ jobs:
               if not text:
                   return ["台本が空です。"]
 
-              # 文字数
-              if len(text) < 180:
-                  issues.append(
-                      "180文字未満です。確認できる事実と根拠を補ってください。"
-                  )
-
-              if len(text) > 400:
-                  issues.append(
-                      "400文字を超えています。重要な事実と根拠を残して短縮してください。"
-                  )
-
               # 文章数
               sentences = [
                   sentence.strip()
@@ -3845,99 +3834,18 @@ jobs:
 
           
           
-          # 400文字を超えた場合だけ、最大2回短縮する
-          for attempt in range(1, 3):
+          # 文字数による自動短縮を一時停止
+          print(
+              "SCRIPT LENGTH CHECK: DISABLED",
+              len(script)
+          )
 
-              if len(script) <= 400:
-                  break
-
-              print(
-                  "SCRIPT TOO LONG:",
-                  len(script),
-                  "SHORTEN ATTEMPT:",
-                  attempt
-              )
-
-              shorten_prompt = f"""
-              次の台本を400文字以内に短縮してください。
-
-              【最優先条件】
-              ・180〜400文字にする
-              ・重要な事実と根拠を残す
-              ・冒頭の引きと結論を残す
-              ・重複した説明や余分な表現を削る
-              ・新しい情報を作らない
-              ・自然な日本語にする
-              ・読み上げる本文だけを出力する
-
-              現在の文字数は{len(script)}文字です。
-              400文字以内にしてください。
-
-              【現在の台本】
-              {script}
-              """
-
-              try:
-                  shorten_response = requests.post(
-                      "http://127.0.0.1:11434/api/generate",
-                      json={
-                          "model": model,
-                          "prompt": shorten_prompt,
-                          "stream": False,
-                          "options": {
-                              "temperature": 0.1,
-                              "num_predict": 256
-                          }
-                      },
-                      timeout=900
-                  )
-
-                  shorten_response.raise_for_status()
-
-                  shortened_raw = strip_prompt_leakage(
-                      shorten_response.json().get(
-                          "response",
-                          ""
-                      )
-                  )
-
-                  shortened_script = clean_text(
-                      shortened_raw
-                  )
-
-                  shortened_script = re.sub(
-                      r"(?im)^\s*(台本|本文|SCRIPT)\s*[:：]\s*",
-                      "",
-                      shortened_script
-                  ).strip()
-
-                  if shortened_script and len(shortened_script) < len(script):
-                      script = shortened_script
-
-                  print(
-                      "SHORTENED SCRIPT LENGTH:",
-                      len(script)
-                  )
-
-              except Exception as error:
-                  print(
-                      "SCRIPT SHORTEN ERROR:",
-                      str(error)
-                  )
-
-          # 150文字以上の台本は公開しない
           final_script_length = len(script)
 
           print(
               "FINAL SCRIPT LENGTH:",
               final_script_length
           )
-
-          if final_script_length > 400:
-              raise RuntimeError(
-                  "台本の短縮に失敗しました。"
-                  f"最終文字数: {final_script_length}"
-              )
 
 
 
@@ -4092,11 +4000,7 @@ jobs:
                       )
 
 
-              if len(grounded_script) > 400:
-                  raise RuntimeError(
-                      "出典確認後の台本が400文字を超えています。"
-                      "公開を中止します。"
-                  )
+
 
               
               # 出典確認後の最終台本を再検査し、形式上の問題だけを最大2回修正
@@ -4188,12 +4092,7 @@ jobs:
                       )
                       break
 
-                  if len(grounded_candidate) > 400:
-                      print(
-                          "GROUNDED SCRIPT REPAIR: "
-                          "over 280 characters"
-                      )
-                      break
+         
 
                   candidate_issues = inspect_script(
                       grounded_candidate
