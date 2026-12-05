@@ -4092,9 +4092,9 @@ jobs:
                       )
 
 
-               if len(grounded_script) > 400:
+              if len(grounded_script) > 400:
                   raise RuntimeError(
-                      "出典確認後の台本が400文字未満になりませんでした。"
+                      "出典確認後の台本が400文字を超えています。"
                       "公開を中止します。"
                   )
 
