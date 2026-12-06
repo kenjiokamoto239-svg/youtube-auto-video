@@ -825,12 +825,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: ollama-qwen3-4b-${{ runner.os }}-v1 
+          key: ollama-qwen3.5-9b-${{ runner.os }}-v1 
 
       # 3. 台本・音声・字幕・動画を生成
       - name: Generate video
         env:
-          OLLAMA_MODEL: qwen3:4b
+          OLLAMA_MODEL: qwen3.5:9b
         run: |
           cat > generate_video.py <<'PYTHON'
           import os
@@ -1333,7 +1333,7 @@ jobs:
 
           model = os.environ.get(
               "OLLAMA_MODEL",
-              "qwen3:4b"
+              "qwen3.5:9b"
           )
 
           
@@ -7133,7 +7133,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.ollama/models
-          key: ollama-qwen3-4b-${{ runner.os }}-v1
+          key: ollama-qwen3.5-9b-${{ runner.os }}-v1
 
       # 4. YouTubeへ限定公開でアップロードしてから公開
       - name: Upload and publish to YouTube
