@@ -1993,6 +1993,72 @@ jobs:
                       candidate_body = clean_text(
                           "\n".join(parser.parts)
                       )
+                      
+                      # 実際に取得したページのタイトルを確認
+                      page_title_match = re.search(
+                          r"<title[^>]*>(.*?)</title>",
+                          article_response.text,
+                          re.IGNORECASE | re.DOTALL
+                      )
+
+                      page_title = ""
+
+                      if page_title_match:
+                          page_title = clean_text(
+                              unescape(
+                                  re.sub(
+                                      r"<[^>]+>",
+                                      " ",
+                                      page_title_match.group(1)
+                                  )
+                              )
+                          )
+
+                      # ページタイトルと本文の両方をテーマと照合
+                      page_title_score = (
+                          topic_match_score(page_title)
+                          if page_title
+                          else 0.0
+                      )
+
+                      body_match_score = topic_match_score(
+                          candidate_body
+                      )
+
+                      print(
+                          "ARTICLE PAGE TITLE:",
+                          page_title[:150]
+                      )
+
+                      print(
+                          "ARTICLE PAGE TITLE MATCH:",
+                          round(page_title_score, 4)
+                      )
+
+                      print(
+                          "ARTICLE BODY MATCH:",
+                          round(body_match_score, 4)
+                      )
+
+                      # ページタイトルが別の記事なら不採用
+                      if (
+                          page_title
+                          and page_title_score < 0.10
+                      ):
+                          print(
+                              "ARTICLE REJECTED: "
+                              "取得ページのタイトルが一致しません。"
+                          )
+                          continue
+
+                      # 本文が動画テーマと一致しない場合も不採用
+                      if body_match_score < 0.01:
+                          print(
+                              "ARTICLE REJECTED: "
+                              "記事本文が動画テーマと一致しません。"
+                          )
+                          continue
+
 
                       print(
                           "ARTICLE BODY LENGTH:",
