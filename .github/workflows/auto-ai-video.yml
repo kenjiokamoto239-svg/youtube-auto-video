@@ -3963,14 +3963,14 @@ jobs:
               読み上げる本文だけを出力してください。
               """
 
-              grounding_response = requests.post(
-                  "http://127.0.0.1:11434/api/generate",                                                                  json={
 
-                      json={
-                          "model": model,
-                          "think": False,
-                          "prompt": grounded_repair_prompt,
-                          "stream": False,
+              grounding_response = requests.post(
+                  "http://127.0.0.1:11434/api/generate",
+                  json={
+                      "model": model,
+                      "think": False,
+                      "prompt": grounded_repair_prompt,
+                      "stream": False,
                       "options": {
                           "temperature": 0.15,
                           "num_predict": 512
@@ -3978,6 +3978,7 @@ jobs:
                   },
                   timeout=900
               )
+
 
               grounding_response.raise_for_status()
 
