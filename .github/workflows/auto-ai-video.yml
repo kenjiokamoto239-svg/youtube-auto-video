@@ -3969,7 +3969,7 @@ jobs:
                   json={
                       "model": model,
                       "think": False,
-                      "prompt": grounded_prompt,
+                      "prompt": grounding_prompt,
                       "stream": False,
                       "options": {
                           "temperature": 0.15,
@@ -4075,7 +4075,7 @@ jobs:
                       "http://127.0.0.1:11434/api/generate",
                       json={
                           "model": model,
-                          "prompt": grounded_prompt,
+                          "prompt": grounded_repair_prompt,
                           "stream": False,
                           "options": {
                               "temperature": 0.05,
