@@ -2381,8 +2381,9 @@ jobs:
 
                       local_response = requests.post(
                           "http://127.0.0.1:11434/api/generate",
-                          json={
+                          json={                          json={
                               "model": model,
+                              "think": False,
                               "prompt": local_prompt,
                               "stream": False,
                               "options": {
@@ -2414,7 +2415,16 @@ jobs:
                           "",
                           translated_topic
                       ).strip().strip('"')
-
+                      # AIの思考過程が混ざった翻訳結果を除外
+                      if (
+                          len(translated_topic) > 120
+                          or re.search(
+                              r"(?i)\b(Okay,|The user wants|Let me|I need to|Looking at|First,|Hmm|Wait)\b",
+                              translated_topic
+                          )
+                      ):
+                          print("INVALID TRANSLATION OUTPUT: REJECTED")
+                          translated_topic = ""
                       if not re.search(
                           r"[A-Za-z]{3,}",
                           translated_topic
@@ -3952,11 +3962,13 @@ jobs:
               """
 
               grounding_response = requests.post(
-                  "http://127.0.0.1:11434/api/generate",
-                  json={
-                      "model": model,
-                      "prompt": grounding_prompt,
-                      "stream": False,
+                  "http://127.0.0.1:11434/api/generate",                                                                  json={
+
+                      json={
+                          "model": model,
+                          "think": False,
+                          "prompt": grounded_repair_prompt,
+                          "stream": False,
                       "options": {
                           "temperature": 0.15,
                           "num_predict": 512
@@ -4080,9 +4092,23 @@ jobs:
                   )
 
                   grounded_candidate = clean_text(
-                      grounded_candidate
+                  # 英語の思考過程が台本に混ざっていないか確認
+                  japanese_chars = len(
+                      re.findall(
+                          r"[ぁ-んァ-ヶ一-龯]",
+                          grounded_candidate
+                      )
                   )
+              
 
+                  if (
+                      japanese_chars < 20
+                      or japanese_chars / max(len(grounded_candidate), 1) < 0.15
+                  ):
+                      print(
+                          "GROUNDED SCRIPT LANGUAGE CHECK: REJECTED"
+                      )
+                      break
                   grounded_candidate = re.sub(
                       r"(?im)^\s*(台本|本文|SCRIPT)\s*[:：]\s*",
                       "",
