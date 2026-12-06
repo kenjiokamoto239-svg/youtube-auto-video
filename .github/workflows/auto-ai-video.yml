@@ -4094,7 +4094,11 @@ jobs:
                       )
                   )
 
+
                   grounded_candidate = clean_text(
+                      grounded_candidate
+                  )
+
                   # 英語の思考過程が台本に混ざっていないか確認
                   japanese_chars = len(
                       re.findall(
@@ -4102,7 +4106,6 @@ jobs:
                           grounded_candidate
                       )
                   )
-              
 
                   if (
                       japanese_chars < 20
@@ -4112,6 +4115,7 @@ jobs:
                           "GROUNDED SCRIPT LANGUAGE CHECK: REJECTED"
                       )
                       break
+
                   grounded_candidate = re.sub(
                       r"(?im)^\s*(台本|本文|SCRIPT)\s*[:：]\s*",
                       "",
