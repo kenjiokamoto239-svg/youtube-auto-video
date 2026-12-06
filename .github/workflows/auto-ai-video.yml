@@ -2379,9 +2379,10 @@ jobs:
                           + topic
                       )
 
+
                       local_response = requests.post(
                           "http://127.0.0.1:11434/api/generate",
-                          json={                          json={
+                          json={
                               "model": model,
                               "think": False,
                               "prompt": local_prompt,
@@ -2393,6 +2394,7 @@ jobs:
                           },
                           timeout=180
                       )
+
 
                       local_response.raise_for_status()
 
