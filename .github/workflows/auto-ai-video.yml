@@ -3332,67 +3332,20 @@ jobs:
                   "最後は一番くだらないオチで締めてください。\n"
                   "読み上げる本文だけを出力してください。\n"
               )
-          analysis_prompt = f"""
-          あなたはYouTube Shortsの企画編集者です。
-
-          【テーマ】
-          {topic}
-
-          【参考情報】
-          {source_context[:5000]}
-
-          次の3項目だけを選んでください。
-
-          1. 最も興味を引く、参考情報に明記された事実を1つ
-          2. その事実を裏付ける参考情報の根拠を1つ
-          3. その事実を使った短い冒頭の切り口
-
-          【絶対条件】
-          ・参考情報に書かれている事実だけを使う
-          ・事実を複数並べない
-          ・理由や仕組みを詳しく説明しない
-          ・具体例、比較、反対意見を追加しない
-          ・映像案や演出案を考えない
-          ・感想や教訓を追加しない
-          ・同じ内容を繰り返さない
-          ・説明文を長くしない
-
-          【出力形式】
-          事実：
-          根拠：
-          冒頭：
-
-          上記3項目だけを短く出力してください。
-          """
           
-          analysis_response = requests.post(
-              "http://127.0.0.1:11434/api/generate",
-              json={
-                  "model": model,
-                  "prompt": analysis_prompt,
-                  "stream": False,
-                  "options": {
-                      "temperature": 0.25,
-                      "num_predict": 128
-                  }
-              },
-              timeout=900
+          # 事前分析は台本生成プロンプトに統合する
+          # 余分なAI呼び出しを省き、台本生成に処理時間を集中させる
+
+          reasoning_plan = (
+              "参考情報から確認できる事実を1つ選び、"
+              "その根拠を短く説明する。"
+              "冒頭で興味を引き、事実に沿った結論で締める。"
+              "参考情報にない内容は追加しない。"
           )
 
+          print("TOPIC ANALYSIS: SKIPPED")
+          print("DIRECT SCRIPT GENERATION: READY")
 
-          analysis_response.raise_for_status()
-
-          reasoning_plan = clean_text(
-              analysis_response.json().get("response", "")
-          )
-
-          if not reasoning_plan:
-              reasoning_plan = (
-                  "テーマに直接答え、確認できる根拠と具体例を示し、"
-                  "断定しすぎず、明確な結論で締める。"
-              )
-
-          print("TOPIC ANALYSIS COMPLETED")
 
           # ==========================================
           # 第2段階：分析結果を使って台本を作る
