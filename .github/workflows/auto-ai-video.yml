@@ -3969,7 +3969,7 @@ jobs:
                   json={
                       "model": model,
                       "think": False,
-                      "prompt": grounded_repair_prompt,
+                      "prompt": grounded_prompt,
                       "stream": False,
                       "options": {
                           "temperature": 0.15,
