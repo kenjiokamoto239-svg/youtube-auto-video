@@ -1,28 +1,18 @@
 {
   "channel_id": "UCatosUXnN66EsQM2EfgPpcQ",
   "channel_title": "ああああ@    ランニング・読書・仕事で人生を変える、マラソンサブスリー目指す",
-  "updated_at_jst": "2026-12-05T22:56:33.497399+09:00",
+  "updated_at_jst": "2026-12-06T23:05:33.900751+09:00",
   "data_sources": {
     "daily_channel_analytics": "YouTube Analytics API",
     "video_metadata_and_statistics": "YouTube Data API"
   },
   "period": {
-    "start": "2026-10-06",
-    "end": "2026-12-04",
+    "start": "2026-10-07",
+    "end": "2026-12-05",
     "timezone": "Asia/Tokyo"
   },
   "daily_data_count": 58,
   "daily_data": [
-    {
-      "day": "2026-10-06",
-      "views": 772,
-      "watch_minutes": 41.0,
-      "average_view_seconds": 10.0,
-      "subscribers_gained": 2,
-      "subscribers_lost": 0,
-      "likes": 2,
-      "comments": 0
-    },
     {
       "day": "2026-10-07",
       "views": 216,
@@ -195,7 +185,7 @@
     },
     {
       "day": "2026-10-24",
-      "views": 2895,
+      "views": 2873,
       "watch_minutes": 357.0,
       "average_view_seconds": 18.0,
       "subscribers_gained": 0,
@@ -575,8 +565,8 @@
     },
     {
       "day": "2026-12-01",
-      "views": 211,
-      "watch_minutes": 18.0,
+      "views": 210,
+      "watch_minutes": 17.0,
       "average_view_seconds": 13.0,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
@@ -592,19 +582,29 @@
       "subscribers_lost": 0,
       "likes": 0,
       "comments": 0
+    },
+    {
+      "day": "2026-12-03",
+      "views": 432,
+      "watch_minutes": 52.0,
+      "average_view_seconds": 31.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "likes": -1,
+      "comments": 0
     }
   ],
   "comparison": {
     "comparison_available": false,
     "previous_3_days": [
-      "2026-11-29",
       "2026-11-30",
-      "2026-12-01"
+      "2026-12-01",
+      "2026-12-02"
     ],
     "recent_3_days": [
-      "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-05"
     ],
     "daily_views_previous_3_days": null,
     "daily_views_last_3_days": null,
@@ -617,7 +617,7 @@
       "published_at": "2026-11-29T05:30:13Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1482,
+      "views": 1488,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
@@ -628,7 +628,7 @@
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1414,
+      "views": 1434,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
@@ -672,7 +672,7 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1109,
+      "views": 1113,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
@@ -694,7 +694,7 @@
       "published_at": "2026-11-29T19:15:48Z",
       "duration_iso": "PT24S",
       "duration_seconds": 24,
-      "views": 1046,
+      "views": 1050,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
@@ -729,7 +729,7 @@
       "published_at": "2026-11-29T05:30:13Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1482,
+      "views": 1488,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
@@ -740,7 +740,7 @@
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1414,
+      "views": 1434,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
@@ -784,7 +784,7 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1109,
+      "views": 1113,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
@@ -806,7 +806,7 @@
       "published_at": "2026-11-29T19:15:48Z",
       "duration_iso": "PT24S",
       "duration_seconds": 24,
-      "views": 1046,
+      "views": 1050,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
@@ -878,6 +878,28 @@
       "url": "https://www.youtube.com/watch?v=hzUwQPazaf8"
     },
     {
+      "video_id": "q93tZ2Q36ms",
+      "title": "呪術廻戦日車領域展開ジャッジマンゆらゆら！パンダ押すと音鳴る新グッズ",
+      "published_at": "2026-12-06T04:03:47Z",
+      "duration_iso": "PT38S",
+      "duration_seconds": 38,
+      "views": 926,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=q93tZ2Q36ms"
+    },
+    {
+      "video_id": "SW3Z1Scuz3k",
+      "title": "鬼滅の刃甘露寺蜜璃フィギュア 痣発現時も再現！布刀で躍動感あるポーズ",
+      "published_at": "2026-12-06T02:50:14Z",
+      "duration_iso": "PT50S",
+      "duration_seconds": 50,
+      "views": 855,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=SW3Z1Scuz3k"
+    },
+    {
       "video_id": "57dXPSIvJSA",
       "title": "YOSHIKIドラム辞退 新解釈、ファンに冷静に！",
       "published_at": "2026-11-27T05:04:56Z",
@@ -905,7 +927,7 @@
       "published_at": "2026-12-03T22:08:57Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 290,
+      "views": 291,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=bPfTPk5LNTo"
@@ -938,7 +960,7 @@
       "published_at": "2026-11-11T22:02:48Z",
       "duration_iso": "PT24S",
       "duration_seconds": 24,
-      "views": 267,
+      "views": 269,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=ToRnJM0IIV0"
@@ -988,6 +1010,17 @@
       "url": "https://www.youtube.com/watch?v=sP9_GjXxC9s"
     },
     {
+      "video_id": "Cuh2DyxvpI8",
+      "title": "イチローと満島の出会いで人生転換",
+      "published_at": "2026-11-29T04:33:37Z",
+      "duration_iso": "PT27S",
+      "duration_seconds": 27,
+      "views": 141,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
+    },
+    {
       "video_id": "PmlEicZPYf4",
       "title": "DQ」＆「FF」横浜でコラボ、期間限定イベント始まります！",
       "published_at": "2026-11-12T21:25:12Z",
@@ -997,17 +1030,6 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=PmlEicZPYf4"
-    },
-    {
-      "video_id": "Cuh2DyxvpI8",
-      "title": "イチローと満島の出会いで人生転換",
-      "published_at": "2026-11-29T04:33:37Z",
-      "duration_iso": "PT27S",
-      "duration_seconds": 27,
-      "views": 138,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
     },
     {
       "video_id": "UZ9jFje6thU",
@@ -1026,7 +1048,7 @@
       "published_at": "2026-11-13T10:40:14Z",
       "duration_iso": "PT26S",
       "duration_seconds": 26,
-      "views": 99,
+      "views": 101,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=OkC4MB7Dc9A"
@@ -1054,17 +1076,6 @@
       "url": "https://www.youtube.com/watch?v=fisq4-FV5sI"
     },
     {
-      "video_id": "E6mRkyePFow",
-      "title": "フシギバナの謎を解く！ゲームで見逃した欠点",
-      "published_at": "2026-11-09T22:53:34Z",
-      "duration_iso": "PT30S",
-      "duration_seconds": 30,
-      "views": 51,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=E6mRkyePFow"
-    },
-    {
       "video_id": "WGm3B4wM_d8",
       "title": "驚きの「性」：オスからメスへ、あるいは逆",
       "published_at": "2026-11-13T01:40:04Z",
@@ -1085,17 +1096,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=lZhAn-jT-70"
-    },
-    {
-      "video_id": "HEcUQ2imAHw",
-      "title": "ビル内部の秘密、ピッキングで挑む不法侵入者！",
-      "published_at": "2026-11-10T04:34:35Z",
-      "duration_iso": "PT34S",
-      "duration_seconds": 34,
-      "views": 34,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=HEcUQ2imAHw"
     },
     {
       "video_id": "h0KT7_teQ7o",
@@ -1142,6 +1142,17 @@
       "url": "https://www.youtube.com/watch?v=f3goAc1SDY4"
     },
     {
+      "video_id": "xeeSZXumJ9k",
+      "title": "ロケバス内で「同意」で抗議した被告、実刑4年後の心境",
+      "published_at": "2026-12-04T02:02:44Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=xeeSZXumJ9k"
+    },
+    {
       "video_id": "_Y00a2RQx0s",
       "title": "今日の年末年始も建設現場で高知労働局長らが安全パトロール、未整備の安全マットで危機",
       "published_at": "2026-12-02T22:45:48Z",
@@ -1164,28 +1175,6 @@
       "url": "https://www.youtube.com/watch?v=sqZBZjQMPBQ"
     },
     {
-      "video_id": "QIZvyr2AX9c",
-      "title": "アマゾンジャパン、価格透明性強化へ",
-      "published_at": "2026-11-11T17:04:42Z",
-      "duration_iso": "PT33S",
-      "duration_seconds": 33,
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=QIZvyr2AX9c"
-    },
-    {
-      "video_id": "Snz0U5R89t8",
-      "title": "今日の学校、動物の驚異的コミュニケーション",
-      "published_at": "2026-11-10T08:28:33Z",
-      "duration_iso": "PT37S",
-      "duration_seconds": 37,
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Snz0U5R89t8"
-    },
-    {
       "video_id": "0VGgmoIWYXY",
       "title": "星座占いはなぜ当たっているように感じるのか",
       "published_at": "2026-11-16T05:16:52Z",
@@ -1197,6 +1186,28 @@
       "url": "https://www.youtube.com/watch?v=0VGgmoIWYXY"
     },
     {
+      "video_id": "b0-ydowcA0k",
+      "title": "24 本で超巨大クッション！『ドラクエ』×サントリーキャンペーンの詳細と注意点を解説",
+      "published_at": "2026-12-06T13:19:50Z",
+      "duration_iso": "PT46S",
+      "duration_seconds": 46,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=b0-ydowcA0k"
+    },
+    {
+      "video_id": "q6ZsALnNM14",
+      "title": "好きな人に自分を意識してもらう方法",
+      "published_at": "2026-12-06T02:04:54Z",
+      "duration_iso": "PT4M39S",
+      "duration_seconds": 279,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=q6ZsALnNM14"
+    },
+    {
       "video_id": "DYyYPMeE6zg",
       "title": "習慣が身につく仕組みとは？",
       "published_at": "2026-12-05T02:50:23Z",
@@ -1206,17 +1217,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=DYyYPMeE6zg"
-    },
-    {
-      "video_id": "xeeSZXumJ9k",
-      "title": "ロケバス内で「同意」で抗議した被告、実刑4年後の心境",
-      "published_at": "2026-12-04T02:02:44Z",
-      "duration_iso": "PT22S",
-      "duration_seconds": 22,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=xeeSZXumJ9k"
     },
     {
       "video_id": "GGMOL9uFRN8",
