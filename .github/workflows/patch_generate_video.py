@@ -28,15 +28,29 @@ from gtts import gTTS as _PatchGTTS
 _original_requests_post = requests.post
 
 def _patched_requests_post(url, *args, **kwargs):
-    payload = kwargs.get("json")
+    is_ollama = (
+        "127.0.0.1:11434" in str(url)
+        or "localhost:11434" in str(url)
+    )
 
-    if (
-        "11434/api/generate" in str(url)
-        and isinstance(payload, dict)
-    ):
-        payload = dict(payload)
-        payload["think"] = False
-        kwargs["json"] = payload
+    if is_ollama and "/api/generate" in str(url):
+        payload = kwargs.get("json")
+
+        if isinstance(payload, dict):
+            payload = dict(payload)
+            payload["think"] = False
+            kwargs["json"] = payload
+
+        # Ollamaの接続待ちと生成応答待ちを分離
+        # 接続タイムアウト：15秒
+        # AI生成応答タイムアウト：900秒
+        kwargs["timeout"] = (15, 900)
+
+        print(
+            "OLLAMA REQUEST TIMEOUT:",
+            "CONNECT=15s",
+            "READ=900s"
+        )
 
     return _original_requests_post(url, *args, **kwargs)
 
