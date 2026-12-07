@@ -1,38 +1,18 @@
 {
   "channel_id": "UCatosUXnN66EsQM2EfgPpcQ",
   "channel_title": "ああああ@    ランニング・読書・仕事で人生を変える、マラソンサブスリー目指す",
-  "updated_at_jst": "2026-12-06T23:05:33.900751+09:00",
+  "updated_at_jst": "2026-12-08T01:32:04.163943+09:00",
   "data_sources": {
     "daily_channel_analytics": "YouTube Analytics API",
     "video_metadata_and_statistics": "YouTube Data API"
   },
   "period": {
-    "start": "2026-10-07",
-    "end": "2026-12-05",
+    "start": "2026-10-09",
+    "end": "2026-12-07",
     "timezone": "Asia/Tokyo"
   },
-  "daily_data_count": 58,
+  "daily_data_count": 57,
   "daily_data": [
-    {
-      "day": "2026-10-07",
-      "views": 216,
-      "watch_minutes": 15.0,
-      "average_view_seconds": 14.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "likes": 0,
-      "comments": 0
-    },
-    {
-      "day": "2026-10-08",
-      "views": 354,
-      "watch_minutes": 11.0,
-      "average_view_seconds": 10.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "likes": 1,
-      "comments": 0
-    },
     {
       "day": "2026-10-09",
       "views": 809,
@@ -567,7 +547,7 @@
       "day": "2026-12-01",
       "views": 210,
       "watch_minutes": 17.0,
-      "average_view_seconds": 13.0,
+      "average_view_seconds": 12.0,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "likes": 1,
@@ -575,7 +555,7 @@
     },
     {
       "day": "2026-12-02",
-      "views": 217,
+      "views": 216,
       "watch_minutes": 29.0,
       "average_view_seconds": 27.0,
       "subscribers_gained": 0,
@@ -592,19 +572,29 @@
       "subscribers_lost": 0,
       "likes": -1,
       "comments": 0
+    },
+    {
+      "day": "2026-12-04",
+      "views": 109,
+      "watch_minutes": 14.0,
+      "average_view_seconds": 28.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "likes": 0,
+      "comments": 0
     }
   ],
   "comparison": {
     "comparison_available": false,
     "previous_3_days": [
-      "2026-11-30",
-      "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
     ],
     "recent_3_days": [
-      "2026-12-03",
-      "2026-12-04",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07"
     ],
     "daily_views_previous_3_days": null,
     "daily_views_last_3_days": null,
@@ -612,26 +602,26 @@
   },
   "top_videos_by_lifetime_views": [
     {
-      "video_id": "Q2UeYTfJt8c",
-      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
-      "published_at": "2026-11-29T05:30:13Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1488,
-      "likes": 2,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
-    },
-    {
       "video_id": "8Cg4q0yJWQg",
       "title": "宮野真守と松田元太、初の実写映画に挑む！《マッシュル》の最强戦いがここから",
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1434,
+      "views": 1532,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
+    },
+    {
+      "video_id": "Q2UeYTfJt8c",
+      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
+      "published_at": "2026-11-29T05:30:13Z",
+      "duration_iso": "PT28S",
+      "duration_seconds": 28,
+      "views": 1490,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
     },
     {
       "video_id": "KNaD0cxIQNg",
@@ -645,15 +635,15 @@
       "url": "https://www.youtube.com/watch?v=KNaD0cxIQNg"
     },
     {
-      "video_id": "zth0xQAIEJ4",
-      "title": "みなとみらいの冬祭、ドラクエ×FFのコラボでホリデーオブジェ登場",
-      "published_at": "2026-11-13T07:54:11Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1140,
-      "likes": 3,
+      "video_id": "ObTGq5WKv4M",
+      "title": "サントリー×ドラクエコラボ！9体のモンスターボトルキャップを数量限定で配布開始",
+      "published_at": "2026-12-06T17:50:58Z",
+      "duration_iso": "PT43S",
+      "duration_seconds": 43,
+      "views": 1121,
+      "likes": 1,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=zth0xQAIEJ4"
+      "url": "https://www.youtube.com/watch?v=ObTGq5WKv4M"
     },
     {
       "video_id": "NX73HYeGtGk",
@@ -672,10 +662,32 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1113,
+      "views": 1114,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
+    },
+    {
+      "video_id": "q93tZ2Q36ms",
+      "title": "呪術廻戦日車領域展開ジャッジマンゆらゆら！パンダ押すと音鳴る新グッズ",
+      "published_at": "2026-12-06T04:03:47Z",
+      "duration_iso": "PT38S",
+      "duration_seconds": 38,
+      "views": 1067,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=q93tZ2Q36ms"
+    },
+    {
+      "video_id": "73owhWxBIcM",
+      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
+      "published_at": "2026-11-29T19:15:48Z",
+      "duration_iso": "PT24S",
+      "duration_seconds": 24,
+      "views": 1059,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
     },
     {
       "video_id": "BmxehDLGtqc",
@@ -689,61 +701,39 @@
       "url": "https://www.youtube.com/watch?v=BmxehDLGtqc"
     },
     {
-      "video_id": "73owhWxBIcM",
-      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
-      "published_at": "2026-11-29T19:15:48Z",
-      "duration_iso": "PT24S",
-      "duration_seconds": 24,
-      "views": 1050,
+      "video_id": "VewDhJfV76o",
+      "title": "ギルティ炭酸 NOPE×ドラクエボトルキャップの受注販売で全 7 種が手に入る！",
+      "published_at": "2026-12-06T19:23:07Z",
+      "duration_iso": "PT52S",
+      "duration_seconds": 52,
+      "views": 1036,
       "likes": 1,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
-    },
-    {
-      "video_id": "gW6t4VbWHP8",
-      "title": "パリオリンピック柔道女子57キロ級金メダリストの出口クリスタさんが、長野県松本市で未経験の",
-      "published_at": "2026-11-30T12:30:36Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1036,
-      "likes": 4,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
-    },
-    {
-      "video_id": "ROU98dHN1so",
-      "title": "マリオのゲーム、報酬と罰則の巧みな設計で世代を超える人気",
-      "published_at": "2026-11-26T22:05:37Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1030,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=ROU98dHN1so"
+      "url": "https://www.youtube.com/watch?v=VewDhJfV76o"
     }
   ],
   "all_videos": [
     {
-      "video_id": "Q2UeYTfJt8c",
-      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
-      "published_at": "2026-11-29T05:30:13Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1488,
-      "likes": 2,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
-    },
-    {
       "video_id": "8Cg4q0yJWQg",
       "title": "宮野真守と松田元太、初の実写映画に挑む！《マッシュル》の最强戦いがここから",
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1434,
+      "views": 1532,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
+    },
+    {
+      "video_id": "Q2UeYTfJt8c",
+      "title": "11月29日、寺地拳四朗vsハシエル・アマドル戦、誰が優勝か？",
+      "published_at": "2026-11-29T05:30:13Z",
+      "duration_iso": "PT28S",
+      "duration_seconds": 28,
+      "views": 1490,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
     },
     {
       "video_id": "KNaD0cxIQNg",
@@ -757,15 +747,15 @@
       "url": "https://www.youtube.com/watch?v=KNaD0cxIQNg"
     },
     {
-      "video_id": "zth0xQAIEJ4",
-      "title": "みなとみらいの冬祭、ドラクエ×FFのコラボでホリデーオブジェ登場",
-      "published_at": "2026-11-13T07:54:11Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 1140,
-      "likes": 3,
+      "video_id": "ObTGq5WKv4M",
+      "title": "サントリー×ドラクエコラボ！9体のモンスターボトルキャップを数量限定で配布開始",
+      "published_at": "2026-12-06T17:50:58Z",
+      "duration_iso": "PT43S",
+      "duration_seconds": 43,
+      "views": 1121,
+      "likes": 1,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=zth0xQAIEJ4"
+      "url": "https://www.youtube.com/watch?v=ObTGq5WKv4M"
     },
     {
       "video_id": "NX73HYeGtGk",
@@ -784,10 +774,32 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1113,
+      "views": 1114,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
+    },
+    {
+      "video_id": "q93tZ2Q36ms",
+      "title": "呪術廻戦日車領域展開ジャッジマンゆらゆら！パンダ押すと音鳴る新グッズ",
+      "published_at": "2026-12-06T04:03:47Z",
+      "duration_iso": "PT38S",
+      "duration_seconds": 38,
+      "views": 1067,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=q93tZ2Q36ms"
+    },
+    {
+      "video_id": "73owhWxBIcM",
+      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
+      "published_at": "2026-11-29T19:15:48Z",
+      "duration_iso": "PT24S",
+      "duration_seconds": 24,
+      "views": 1059,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
     },
     {
       "video_id": "BmxehDLGtqc",
@@ -801,15 +813,15 @@
       "url": "https://www.youtube.com/watch?v=BmxehDLGtqc"
     },
     {
-      "video_id": "73owhWxBIcM",
-      "title": "佐久間まゆの特別衣装発表！新曲プロジェクト始動！",
-      "published_at": "2026-11-29T19:15:48Z",
-      "duration_iso": "PT24S",
-      "duration_seconds": 24,
-      "views": 1050,
+      "video_id": "VewDhJfV76o",
+      "title": "ギルティ炭酸 NOPE×ドラクエボトルキャップの受注販売で全 7 種が手に入る！",
+      "published_at": "2026-12-06T19:23:07Z",
+      "duration_iso": "PT52S",
+      "duration_seconds": 52,
+      "views": 1036,
       "likes": 1,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
+      "url": "https://www.youtube.com/watch?v=VewDhJfV76o"
     },
     {
       "video_id": "gW6t4VbWHP8",
@@ -839,7 +851,7 @@
       "published_at": "2026-11-23T21:25:21Z",
       "duration_iso": "PT25S",
       "duration_seconds": 25,
-      "views": 1027,
+      "views": 1028,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=a20nRYiWmy8"
@@ -854,6 +866,28 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=weIj7wdV5dM"
+    },
+    {
+      "video_id": "6j7Wr7K4IgY",
+      "title": "Nintendo Switch 2「モンスターハンターワイルズ」体験版はオフラインだけ？",
+      "published_at": "2026-12-06T14:38:55Z",
+      "duration_iso": "PT49S",
+      "duration_seconds": 49,
+      "views": 1012,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=6j7Wr7K4IgY"
+    },
+    {
+      "video_id": "SW3Z1Scuz3k",
+      "title": "鬼滅の刃甘露寺蜜璃フィギュア 痣発現時も再現！布刀で躍動感あるポーズ",
+      "published_at": "2026-12-06T02:50:14Z",
+      "duration_iso": "PT50S",
+      "duration_seconds": 50,
+      "views": 1012,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=SW3Z1Scuz3k"
     },
     {
       "video_id": "s39vLR2MoF8",
@@ -878,26 +912,48 @@
       "url": "https://www.youtube.com/watch?v=hzUwQPazaf8"
     },
     {
-      "video_id": "q93tZ2Q36ms",
-      "title": "呪術廻戦日車領域展開ジャッジマンゆらゆら！パンダ押すと音鳴る新グッズ",
-      "published_at": "2026-12-06T04:03:47Z",
-      "duration_iso": "PT38S",
-      "duration_seconds": 38,
-      "views": 926,
-      "likes": 2,
+      "video_id": "b0-ydowcA0k",
+      "title": "24 本で超巨大クッション！『ドラクエ』×サントリーキャンペーンの詳細と注意点を解説",
+      "published_at": "2026-12-06T13:19:50Z",
+      "duration_iso": "PT46S",
+      "duration_seconds": 46,
+      "views": 974,
+      "likes": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=q93tZ2Q36ms"
+      "url": "https://www.youtube.com/watch?v=b0-ydowcA0k"
     },
     {
-      "video_id": "SW3Z1Scuz3k",
-      "title": "鬼滅の刃甘露寺蜜璃フィギュア 痣発現時も再現！布刀で躍動感あるポーズ",
-      "published_at": "2026-12-06T02:50:14Z",
-      "duration_iso": "PT50S",
-      "duration_seconds": 50,
-      "views": 855,
+      "video_id": "g9VPN0idAvM",
+      "title": "悟空ブルー姿激変！最新話ラスト演出神すぎ",
+      "published_at": "2026-12-07T09:50:16Z",
+      "duration_iso": "PT52S",
+      "duration_seconds": 52,
+      "views": 959,
       "likes": 2,
+      "comments": 1,
+      "url": "https://www.youtube.com/watch?v=g9VPN0idAvM"
+    },
+    {
+      "video_id": "IW_HrCz0cow",
+      "title": "悟空とフリーザが拳を交える激突シーンとベジータの表情を公開！",
+      "published_at": "2026-12-06T21:51:40Z",
+      "duration_iso": "PT57S",
+      "duration_seconds": 57,
+      "views": 914,
+      "likes": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=SW3Z1Scuz3k"
+      "url": "https://www.youtube.com/watch?v=IW_HrCz0cow"
+    },
+    {
+      "video_id": "S44J3nLnU38",
+      "title": "ポケモン NOCTURNE 高級ホテル感で金欠確定！夜行性グッズ販売開始",
+      "published_at": "2026-12-07T04:22:23Z",
+      "duration_iso": "PT37S",
+      "duration_seconds": 37,
+      "views": 839,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=S44J3nLnU38"
     },
     {
       "video_id": "57dXPSIvJSA",
@@ -955,17 +1011,6 @@
       "url": "https://www.youtube.com/watch?v=KBKfoTfy5jA"
     },
     {
-      "video_id": "ToRnJM0IIV0",
-      "title": "有料パスでゲット！USJスペシャル・ファン・ナイトの秘密条件",
-      "published_at": "2026-11-11T22:02:48Z",
-      "duration_iso": "PT24S",
-      "duration_seconds": 24,
-      "views": 269,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=ToRnJM0IIV0"
-    },
-    {
       "video_id": "AtHzV-zPCcs",
       "title": "また、ビタミンCが鉄を酸化し、それを吸収しやすい状態に変えるという基本原理は多くの科学者に",
       "published_at": "2026-11-18T22:11:09Z",
@@ -1021,39 +1066,6 @@
       "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
     },
     {
-      "video_id": "PmlEicZPYf4",
-      "title": "DQ」＆「FF」横浜でコラボ、期間限定イベント始まります！",
-      "published_at": "2026-11-12T21:25:12Z",
-      "duration_iso": "PT31S",
-      "duration_seconds": 31,
-      "views": 139,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=PmlEicZPYf4"
-    },
-    {
-      "video_id": "UZ9jFje6thU",
-      "title": "灯良の秘密、脱出へ",
-      "published_at": "2026-11-13T18:45:23Z",
-      "duration_iso": "PT20S",
-      "duration_seconds": 20,
-      "views": 105,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=UZ9jFje6thU"
-    },
-    {
-      "video_id": "OkC4MB7Dc9A",
-      "title": "みなとみらいミラー2026、クリスマスもドラクエFFコラボ",
-      "published_at": "2026-11-13T10:40:14Z",
-      "duration_iso": "PT26S",
-      "duration_seconds": 26,
-      "views": 101,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=OkC4MB7Dc9A"
-    },
-    {
       "video_id": "ICh__ZpX04E",
       "title": "【動画テーマ】\n『再婚皇后』イ・ジョンソク×イ・セヨン、雑誌カバー飾る…羽根モチーフと意外",
       "published_at": "2026-11-14T15:42:43Z",
@@ -1074,28 +1086,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=fisq4-FV5sI"
-    },
-    {
-      "video_id": "WGm3B4wM_d8",
-      "title": "驚きの「性」：オスからメスへ、あるいは逆",
-      "published_at": "2026-11-13T01:40:04Z",
-      "duration_iso": "PT36S",
-      "duration_seconds": 36,
-      "views": 46,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=WGm3B4wM_d8"
-    },
-    {
-      "video_id": "lZhAn-jT-70",
-      "title": "選べる！ 淡路島のドラクエコラボ、選ばれた方だけの限定フルーツプレート",
-      "published_at": "2026-11-13T04:30:31Z",
-      "duration_iso": "PT19S",
-      "duration_seconds": 19,
-      "views": 41,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=lZhAn-jT-70"
     },
     {
       "video_id": "h0KT7_teQ7o",
@@ -1142,23 +1132,12 @@
       "url": "https://www.youtube.com/watch?v=f3goAc1SDY4"
     },
     {
-      "video_id": "xeeSZXumJ9k",
-      "title": "ロケバス内で「同意」で抗議した被告、実刑4年後の心境",
-      "published_at": "2026-12-04T02:02:44Z",
-      "duration_iso": "PT22S",
-      "duration_seconds": 22,
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=xeeSZXumJ9k"
-    },
-    {
       "video_id": "_Y00a2RQx0s",
       "title": "今日の年末年始も建設現場で高知労働局長らが安全パトロール、未整備の安全マットで危機",
       "published_at": "2026-12-02T22:45:48Z",
       "duration_iso": "PT26S",
       "duration_seconds": 26,
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=_Y00a2RQx0s"
@@ -1175,6 +1154,17 @@
       "url": "https://www.youtube.com/watch?v=sqZBZjQMPBQ"
     },
     {
+      "video_id": "xeeSZXumJ9k",
+      "title": "ロケバス内で「同意」で抗議した被告、実刑4年後の心境",
+      "published_at": "2026-12-04T02:02:44Z",
+      "duration_iso": "PT22S",
+      "duration_seconds": 22,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=xeeSZXumJ9k"
+    },
+    {
       "video_id": "0VGgmoIWYXY",
       "title": "星座占いはなぜ当たっているように感じるのか",
       "published_at": "2026-11-16T05:16:52Z",
@@ -1186,15 +1176,15 @@
       "url": "https://www.youtube.com/watch?v=0VGgmoIWYXY"
     },
     {
-      "video_id": "b0-ydowcA0k",
-      "title": "24 本で超巨大クッション！『ドラクエ』×サントリーキャンペーンの詳細と注意点を解説",
-      "published_at": "2026-12-06T13:19:50Z",
-      "duration_iso": "PT46S",
-      "duration_seconds": 46,
+      "video_id": "dH1wRmpRyaU",
+      "title": "好印象を持たれやすい人の会話の特徴",
+      "published_at": "2026-12-07T02:13:51Z",
+      "duration_iso": "PT4M27S",
+      "duration_seconds": 267,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=b0-ydowcA0k"
+      "url": "https://www.youtube.com/watch?v=dH1wRmpRyaU"
     },
     {
       "video_id": "q6ZsALnNM14",
