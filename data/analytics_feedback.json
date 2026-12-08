@@ -1,28 +1,18 @@
 {
   "channel_id": "UCatosUXnN66EsQM2EfgPpcQ",
   "channel_title": "ああああ@    ランニング・読書・仕事で人生を変える、マラソンサブスリー目指す",
-  "updated_at_jst": "2026-12-08T01:32:04.163943+09:00",
+  "updated_at_jst": "2026-12-09T01:06:25.858145+09:00",
   "data_sources": {
     "daily_channel_analytics": "YouTube Analytics API",
     "video_metadata_and_statistics": "YouTube Data API"
   },
   "period": {
-    "start": "2026-10-09",
-    "end": "2026-12-07",
+    "start": "2026-10-10",
+    "end": "2026-12-08",
     "timezone": "Asia/Tokyo"
   },
   "daily_data_count": 57,
   "daily_data": [
-    {
-      "day": "2026-10-09",
-      "views": 809,
-      "watch_minutes": 33.0,
-      "average_view_seconds": 14.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "likes": 0,
-      "comments": 0
-    },
     {
       "day": "2026-10-10",
       "views": 634,
@@ -565,7 +555,7 @@
     },
     {
       "day": "2026-12-03",
-      "views": 432,
+      "views": 430,
       "watch_minutes": 52.0,
       "average_view_seconds": 31.0,
       "subscribers_gained": 0,
@@ -582,19 +572,29 @@
       "subscribers_lost": 0,
       "likes": 0,
       "comments": 0
+    },
+    {
+      "day": "2026-12-05",
+      "views": 1845,
+      "watch_minutes": 149.0,
+      "average_view_seconds": 11.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "likes": 4,
+      "comments": 0
     }
   ],
   "comparison": {
     "comparison_available": false,
     "previous_3_days": [
-      "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-05"
     ],
     "recent_3_days": [
-      "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
     "daily_views_previous_3_days": null,
     "daily_views_last_3_days": null,
@@ -607,7 +607,7 @@
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1532,
+      "views": 1600,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
@@ -618,21 +618,10 @@
       "published_at": "2026-11-29T05:30:13Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1490,
+      "views": 1494,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
-    },
-    {
-      "video_id": "KNaD0cxIQNg",
-      "title": "40周年を迎えた国民的アニメ『ちびまる子ちゃん』には、原作者さくらももこ先生と実在の人物が",
-      "published_at": "2026-11-15T16:07:32Z",
-      "duration_iso": "PT29S",
-      "duration_seconds": 29,
-      "views": 1142,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=KNaD0cxIQNg"
     },
     {
       "video_id": "ObTGq5WKv4M",
@@ -640,7 +629,7 @@
       "published_at": "2026-12-06T17:50:58Z",
       "duration_iso": "PT43S",
       "duration_seconds": 43,
-      "views": 1121,
+      "views": 1141,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=ObTGq5WKv4M"
@@ -662,7 +651,7 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1114,
+      "views": 1115,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
@@ -684,7 +673,7 @@
       "published_at": "2026-11-29T19:15:48Z",
       "duration_iso": "PT24S",
       "duration_seconds": 24,
-      "views": 1059,
+      "views": 1064,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
@@ -701,12 +690,23 @@
       "url": "https://www.youtube.com/watch?v=BmxehDLGtqc"
     },
     {
+      "video_id": "b0-ydowcA0k",
+      "title": "24 本で超巨大クッション！『ドラクエ』×サントリーキャンペーンの詳細と注意点を解説",
+      "published_at": "2026-12-06T13:19:50Z",
+      "duration_iso": "PT46S",
+      "duration_seconds": 46,
+      "views": 1050,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=b0-ydowcA0k"
+    },
+    {
       "video_id": "VewDhJfV76o",
       "title": "ギルティ炭酸 NOPE×ドラクエボトルキャップの受注販売で全 7 種が手に入る！",
       "published_at": "2026-12-06T19:23:07Z",
       "duration_iso": "PT52S",
       "duration_seconds": 52,
-      "views": 1036,
+      "views": 1044,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=VewDhJfV76o"
@@ -719,7 +719,7 @@
       "published_at": "2026-11-30T22:08:01Z",
       "duration_iso": "PT23S",
       "duration_seconds": 23,
-      "views": 1532,
+      "views": 1600,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=8Cg4q0yJWQg"
@@ -730,21 +730,10 @@
       "published_at": "2026-11-29T05:30:13Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1490,
+      "views": 1494,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Q2UeYTfJt8c"
-    },
-    {
-      "video_id": "KNaD0cxIQNg",
-      "title": "40周年を迎えた国民的アニメ『ちびまる子ちゃん』には、原作者さくらももこ先生と実在の人物が",
-      "published_at": "2026-11-15T16:07:32Z",
-      "duration_iso": "PT29S",
-      "duration_seconds": 29,
-      "views": 1142,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=KNaD0cxIQNg"
     },
     {
       "video_id": "ObTGq5WKv4M",
@@ -752,7 +741,7 @@
       "published_at": "2026-12-06T17:50:58Z",
       "duration_iso": "PT43S",
       "duration_seconds": 43,
-      "views": 1121,
+      "views": 1141,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=ObTGq5WKv4M"
@@ -774,7 +763,7 @@
       "published_at": "2026-11-27T19:01:47Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 1114,
+      "views": 1115,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Tmwt6BOi5rM"
@@ -796,7 +785,7 @@
       "published_at": "2026-11-29T19:15:48Z",
       "duration_iso": "PT24S",
       "duration_seconds": 24,
-      "views": 1059,
+      "views": 1064,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=73owhWxBIcM"
@@ -813,12 +802,23 @@
       "url": "https://www.youtube.com/watch?v=BmxehDLGtqc"
     },
     {
+      "video_id": "b0-ydowcA0k",
+      "title": "24 本で超巨大クッション！『ドラクエ』×サントリーキャンペーンの詳細と注意点を解説",
+      "published_at": "2026-12-06T13:19:50Z",
+      "duration_iso": "PT46S",
+      "duration_seconds": 46,
+      "views": 1050,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=b0-ydowcA0k"
+    },
+    {
       "video_id": "VewDhJfV76o",
       "title": "ギルティ炭酸 NOPE×ドラクエボトルキャップの受注販売で全 7 種が手に入る！",
       "published_at": "2026-12-06T19:23:07Z",
       "duration_iso": "PT52S",
       "duration_seconds": 52,
-      "views": 1036,
+      "views": 1044,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=VewDhJfV76o"
@@ -829,10 +829,21 @@
       "published_at": "2026-11-30T12:30:36Z",
       "duration_iso": "PT28S",
       "duration_seconds": 28,
-      "views": 1036,
+      "views": 1038,
       "likes": 4,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=gW6t4VbWHP8"
+    },
+    {
+      "video_id": "IW_HrCz0cow",
+      "title": "悟空とフリーザが拳を交える激突シーンとベジータの表情を公開！",
+      "published_at": "2026-12-06T21:51:40Z",
+      "duration_iso": "PT57S",
+      "duration_seconds": 57,
+      "views": 1032,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=IW_HrCz0cow"
     },
     {
       "video_id": "ROU98dHN1so",
@@ -857,6 +868,17 @@
       "url": "https://www.youtube.com/watch?v=a20nRYiWmy8"
     },
     {
+      "video_id": "6j7Wr7K4IgY",
+      "title": "Nintendo Switch 2「モンスターハンターワイルズ」体験版はオフラインだけ？",
+      "published_at": "2026-12-06T14:38:55Z",
+      "duration_iso": "PT49S",
+      "duration_seconds": 49,
+      "views": 1023,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=6j7Wr7K4IgY"
+    },
+    {
       "video_id": "weIj7wdV5dM",
       "title": "なぜサッカーのオフサイドルールが必要なのか、それがゲームの美しさを高めているのかを解説しま",
       "published_at": "2026-11-25T09:50:11Z",
@@ -868,15 +890,15 @@
       "url": "https://www.youtube.com/watch?v=weIj7wdV5dM"
     },
     {
-      "video_id": "6j7Wr7K4IgY",
-      "title": "Nintendo Switch 2「モンスターハンターワイルズ」体験版はオフラインだけ？",
-      "published_at": "2026-12-06T14:38:55Z",
-      "duration_iso": "PT49S",
-      "duration_seconds": 49,
-      "views": 1012,
+      "video_id": "S44J3nLnU38",
+      "title": "ポケモン NOCTURNE 高級ホテル感で金欠確定！夜行性グッズ販売開始",
+      "published_at": "2026-12-07T04:22:23Z",
+      "duration_iso": "PT37S",
+      "duration_seconds": 37,
+      "views": 1021,
       "likes": 1,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=6j7Wr7K4IgY"
+      "url": "https://www.youtube.com/watch?v=S44J3nLnU38"
     },
     {
       "video_id": "SW3Z1Scuz3k",
@@ -901,6 +923,28 @@
       "url": "https://www.youtube.com/watch?v=s39vLR2MoF8"
     },
     {
+      "video_id": "DcQwVtqFXSI",
+      "title": "映画ドラえもん最新予告、19 世紀イギリスへ！ぷっくりロイヤルドラシール数量限定で",
+      "published_at": "2026-12-07T22:40:12Z",
+      "duration_iso": "PT38S",
+      "duration_seconds": 38,
+      "views": 1003,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=DcQwVtqFXSI"
+    },
+    {
+      "video_id": "tV802toHuzE",
+      "title": "ドラクエバッグ発売！スライム総柄がオシャレすぎる件と 12 月 11 日の購入日",
+      "published_at": "2026-12-07T16:54:19Z",
+      "duration_iso": "PT41S",
+      "duration_seconds": 41,
+      "views": 1002,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=tV802toHuzE"
+    },
+    {
       "video_id": "hzUwQPazaf8",
       "title": "意外な事実ですが，長続きするカップルが維持するための要因として，社会交換理論とジョンソンの",
       "published_at": "2026-11-20T04:09:56Z",
@@ -912,15 +956,15 @@
       "url": "https://www.youtube.com/watch?v=hzUwQPazaf8"
     },
     {
-      "video_id": "b0-ydowcA0k",
-      "title": "24 本で超巨大クッション！『ドラクエ』×サントリーキャンペーンの詳細と注意点を解説",
-      "published_at": "2026-12-06T13:19:50Z",
-      "duration_iso": "PT46S",
-      "duration_seconds": 46,
-      "views": 974,
-      "likes": 0,
+      "video_id": "dP-s-3qhq2E",
+      "title": "丸亀製麺×鬼滅の刃コラボで 12/8 限定！うどん札付きのカキ揚げやオリジナルグッズをチェック",
+      "published_at": "2026-12-08T00:33:05Z",
+      "duration_iso": "PT55S",
+      "duration_seconds": 55,
+      "views": 975,
+      "likes": 3,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=b0-ydowcA0k"
+      "url": "https://www.youtube.com/watch?v=dP-s-3qhq2E"
     },
     {
       "video_id": "g9VPN0idAvM",
@@ -928,32 +972,21 @@
       "published_at": "2026-12-07T09:50:16Z",
       "duration_iso": "PT52S",
       "duration_seconds": 52,
-      "views": 959,
+      "views": 964,
       "likes": 2,
       "comments": 1,
       "url": "https://www.youtube.com/watch?v=g9VPN0idAvM"
     },
     {
-      "video_id": "IW_HrCz0cow",
-      "title": "悟空とフリーザが拳を交える激突シーンとベジータの表情を公開！",
-      "published_at": "2026-12-06T21:51:40Z",
+      "video_id": "ucaBsHabHVo",
+      "title": "ドラゴンボール超 ビルス第 9 話でフリーザが最終形態へ激変！復活の F 編でもこれほど好感持てる姿は衝撃すぎる",
+      "published_at": "2026-12-08T03:32:26Z",
       "duration_iso": "PT57S",
       "duration_seconds": 57,
-      "views": 914,
-      "likes": 0,
+      "views": 961,
+      "likes": 3,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=IW_HrCz0cow"
-    },
-    {
-      "video_id": "S44J3nLnU38",
-      "title": "ポケモン NOCTURNE 高級ホテル感で金欠確定！夜行性グッズ販売開始",
-      "published_at": "2026-12-07T04:22:23Z",
-      "duration_iso": "PT37S",
-      "duration_seconds": 37,
-      "views": 839,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=S44J3nLnU38"
+      "url": "https://www.youtube.com/watch?v=ucaBsHabHVo"
     },
     {
       "video_id": "57dXPSIvJSA",
@@ -983,7 +1016,7 @@
       "published_at": "2026-12-03T22:08:57Z",
       "duration_iso": "PT22S",
       "duration_seconds": 22,
-      "views": 291,
+      "views": 292,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=bPfTPk5LNTo"
@@ -1033,48 +1066,15 @@
       "url": "https://www.youtube.com/watch?v=K-iwyFvNchk"
     },
     {
-      "video_id": "MPXrZf26Jk0",
-      "title": "『MONOMOON』本日（11/12）発売の新作は、アクションアドベンチャー『MONOMO",
-      "published_at": "2026-11-14T23:35:04Z",
-      "duration_iso": "PT29S",
-      "duration_seconds": 29,
-      "views": 233,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=MPXrZf26Jk0"
-    },
-    {
-      "video_id": "sP9_GjXxC9s",
-      "title": "時限解放の智を解き明かせ！ホブリング・クロウ奇踪録の謎",
-      "published_at": "2026-11-14T17:02:54Z",
-      "duration_iso": "PT28S",
-      "duration_seconds": 28,
-      "views": 180,
-      "likes": 1,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=sP9_GjXxC9s"
-    },
-    {
       "video_id": "Cuh2DyxvpI8",
       "title": "イチローと満島の出会いで人生転換",
       "published_at": "2026-11-29T04:33:37Z",
       "duration_iso": "PT27S",
       "duration_seconds": 27,
-      "views": 141,
+      "views": 142,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=Cuh2DyxvpI8"
-    },
-    {
-      "video_id": "ICh__ZpX04E",
-      "title": "【動画テーマ】\n『再婚皇后』イ・ジョンソク×イ・セヨン、雑誌カバー飾る…羽根モチーフと意外",
-      "published_at": "2026-11-14T15:42:43Z",
-      "duration_iso": "PT38S",
-      "duration_seconds": 38,
-      "views": 98,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=ICh__ZpX04E"
     },
     {
       "video_id": "fisq4-FV5sI",
@@ -1097,17 +1097,6 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=h0KT7_teQ7o"
-    },
-    {
-      "video_id": "kxpdKEy_920",
-      "title": "なぜ社会保障審議会の介護給付費分科会が開催される必要があるのか、そしてその中で最も驚くべき",
-      "published_at": "2026-11-16T02:38:53Z",
-      "duration_iso": "PT33S",
-      "duration_seconds": 33,
-      "views": 18,
-      "likes": 0,
-      "comments": 0,
-      "url": "https://www.youtube.com/watch?v=kxpdKEy_920"
     },
     {
       "video_id": "RdQuSTzJK78",
@@ -1137,7 +1126,7 @@
       "published_at": "2026-12-02T22:45:48Z",
       "duration_iso": "PT26S",
       "duration_seconds": 26,
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=_Y00a2RQx0s"
@@ -1152,6 +1141,17 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/watch?v=sqZBZjQMPBQ"
+    },
+    {
+      "video_id": "7jeE_WjXWZs",
+      "title": "骨だけじゃないカルシウムの重要な働き",
+      "published_at": "2026-12-08T07:04:41Z",
+      "duration_iso": "PT4M15S",
+      "duration_seconds": 255,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=7jeE_WjXWZs"
     },
     {
       "video_id": "xeeSZXumJ9k",
