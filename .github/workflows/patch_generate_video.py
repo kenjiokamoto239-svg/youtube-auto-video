@@ -135,6 +135,214 @@ else:
     raise RuntimeError("音声速度の変更位置が見つかりません")
 
 
+# 4. 日本語音声をKokoroに置換
+kokoro_marker = "# --- PATCH: KOKORO TTS ---"
+
+if kokoro_marker not in s:
+    start = s.find("# 6. 日本語音声を生成")
+
+    if start < 0:
+        raise RuntimeError(
+            "日本語音声生成ブロックが見つかりません"
+        )
+
+    end = s.find(
+        "# 音声を15%速くする",
+        start
+    )
+
+    if end < 0:
+        raise RuntimeError(
+            "音声速度調整ブロックが見つかりません"
+        )
+
+    kokoro_block = r'''# --- PATCH: KOKORO TTS ---
+
+import soundfile as sf
+from misaki import ja
+from kokoro_onnx import Kokoro
+
+MODEL_DIR = ROOT / "models" / "kokoro"
+
+MODEL_PATH = (
+    MODEL_DIR / "kokoro-v1.0.int8.onnx"
+)
+
+VOICES_PATH = (
+    MODEL_DIR / "voices-v1.0.bin"
+)
+
+if not MODEL_PATH.exists():
+    raise RuntimeError(
+        "Kokoroモデルが見つかりません"
+    )
+
+if not VOICES_PATH.exists():
+    raise RuntimeError(
+        "Kokoro音声データが見つかりません"
+    )
+
+print("KOKORO MODEL LOADING")
+
+kokoro = Kokoro(
+    str(MODEL_PATH),
+    str(VOICES_PATH)
+)
+
+kokoro_g2p = ja.JAG2P()
+
+print("KOKORO MODEL LOADED")
+print("KOKORO VOICE: jf_alpha")
+
+sentences = re.split(
+    r"(?<=[。！？!?])\s*",
+    script
+)
+
+sentences = [
+    sentence.strip()
+    for sentence in sentences
+    if sentence.strip()
+]
+
+if not sentences:
+    raise RuntimeError(
+        "音声用の文章がありません"
+    )
+
+audio_dir = WORK / "audio_parts"
+
+audio_dir.mkdir(
+    exist_ok=True
+)
+
+concat_file = WORK / "audio_list.txt"
+
+timings = []
+current_time = 0.0
+audio_files = []
+
+for i, sentence in enumerate(sentences):
+
+    part = (
+        audio_dir
+        / f"part_{i:03d}.wav"
+    )
+
+    print(
+        f"KOKORO TTS: {i + 1}/{len(sentences)}"
+    )
+
+    try:
+        phonemes, _ = kokoro_g2p(sentence)
+
+        phonemes = str(phonemes).strip()
+
+        if not phonemes:
+            raise RuntimeError(
+                "音素変換結果が空です"
+            )
+
+        samples, sample_rate = kokoro.create(
+            phonemes,
+            voice="jf_alpha",
+            speed=1.0,
+            is_phonemes=True
+        )
+
+        sf.write(
+            str(part),
+            samples,
+            sample_rate,
+            subtype="PCM_16"
+        )
+
+    except Exception as e:
+        raise RuntimeError(
+            "Kokoro音声生成に失敗しました。"
+            f"文番号={i + 1}, エラー={e}"
+        ) from e
+
+    if (
+        not part.exists()
+        or part.stat().st_size < 1000
+    ):
+        raise RuntimeError(
+            f"Kokoro音声ファイルが不正です: {i}"
+        )
+
+    probe = subprocess.run(
+        [
+            "ffprobe",
+            "-v", "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(part)
+        ],
+        check=True,
+        capture_output=True,
+        text=True
+    )
+
+    duration = float(
+        probe.stdout.strip()
+    )
+
+    timings.append(
+        (
+            current_time,
+            current_time + duration,
+            sentence
+        )
+    )
+
+    current_time += duration
+    audio_files.append(part)
+
+with concat_file.open(
+    "w",
+    encoding="utf-8"
+) as f:
+
+    for part in audio_files:
+
+        safe = (
+            str(part.resolve())
+            .replace("'", "'\\''")
+        )
+
+        f.write(
+            f"file '{safe}'\n"
+        )
+
+run([
+    "ffmpeg", "-y",
+    "-f", "concat",
+    "-safe", "0",
+    "-i", str(concat_file),
+    "-c:a", "libmp3lame",
+    "-q:a", "3",
+    str(AUDIO_FILE)
+])
+
+print("KOKORO TTS COMPLETE")
+print("KOKORO SENTENCES:", len(sentences))
+
+'''
+
+    s = (
+        s[:start]
+        + kokoro_block
+        + s[end:]
+    )
+
+    print("PATCH OK: Kokoro Japanese TTS")
+
+else:
+    print("PATCH SKIP: Kokoro already patched")
+
 # 4. 構文検査して保存
 ast.parse(s)
 path.write_text(s, encoding="utf-8")
