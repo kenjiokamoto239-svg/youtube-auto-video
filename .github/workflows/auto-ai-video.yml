@@ -96,8 +96,12 @@ jobs:
 
       - name: Install Python packages
         run: |
+          set -e
+
           python -m pip install --upgrade pip
+
           python -m pip install --upgrade edge-tts
+
           python -m pip install \
             requests \
             feedparser \
@@ -108,7 +112,35 @@ jobs:
             google-auth-oauthlib \
             "kokoro-onnx==0.6.1" \
             "misaki[ja]" \
+            "unidic-lite>=1.0.8" \
             soundfile
+
+          # 不完全なフルUniDicを除去
+          python -m pip uninstall -y unidic
+
+          # 辞書が正しく認識されるか確認
+          python - <<'PYTHON'
+          import unidic_lite
+          from fugashi import Tagger
+          from misaki import ja
+
+          print("UNIDIC LITE:", unidic_lite.DICDIR)
+
+          tagger = Tagger()
+          print("MECAB TEST:", tagger.parse("日本語音声テスト"))
+
+          g2p = ja.JAG2P()
+          phonemes, _ = g2p("日本語の音声テストです。")
+
+          if not str(phonemes).strip():
+              raise RuntimeError("日本語音素変換に失敗")
+
+          print("MISAKI JAPANESE TEST: SUCCESS")
+          print("PHONEMES:", phonemes)
+
+          print("KOKORO JAPANESE ENVIRONMENT: READY")
+          PYTHON
+
           python -m edge_tts --help
 
 
