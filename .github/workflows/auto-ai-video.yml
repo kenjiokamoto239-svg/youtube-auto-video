@@ -4749,6 +4749,7 @@ jobs:
                   )
 
               resolved_claims = []
+              resolved_script_parts = []
               used_script_indices = set()
 
               for pair in pairs:
@@ -4780,12 +4781,68 @@ jobs:
                   claim = script_quote_candidates[script_index]
                   evidence_quote = source_quote_candidates[source_index]
 
+                  normalized_claim = normalize_evidence(claim)
+                  normalized_quote = normalize_evidence(evidence_quote)
+
+                  # 台本と出典の両方に実際に存在する文章だけ採用
+                  if (
+                      len(normalized_claim) < 6
+                      or normalized_claim not in script_normalized
+                  ):
+                      print(
+                          "FACT CHECK: CLAIM REJECTED",
+                          script_index
+                      )
+                      continue
+
+                  if (
+                      len(normalized_quote) < 10
+                      or normalized_quote not in source_normalized
+                  ):
+                      print(
+                          "FACT CHECK: SOURCE QUOTE REJECTED",
+                          source_index
+                      )
+                      continue
+
                   resolved_claims.append({
                       "claim": claim,
                       "evidence_quote": evidence_quote
                   })
 
+                  resolved_script_parts.append(
+                      (script_index, claim)
+                  )
+
                   used_script_indices.add(script_index)
+
+              # 根拠の確認できた文章が2件以上ある場合だけ続行
+              if len(resolved_claims) < 2:
+                  raise RuntimeError(
+                      "出典で確認できる事実が2件未満です。"
+                      "公開を中止します。"
+                  )
+
+              # 根拠のない文章を除外し、確認済みの文章だけで再構成
+              resolved_script_parts.sort(
+                  key=lambda item: item[0]
+              )
+
+              script = clean_text(
+                  "".join(
+                      part
+                      for _, part in resolved_script_parts
+                  )
+              )
+
+              if len(script) < 30:
+                  raise RuntimeError(
+                      "確認済みの台本が短すぎます。"
+                      "公開を中止します。"
+                  )
+
+              if script[-1] not in "。！？!?":
+                  script += "。"
 
               fact_check = {
                   "verdict": "PASS",
@@ -4795,24 +4852,32 @@ jobs:
                   )
               }
 
-              # プログラムが原文から組み立てた引用を再検証
-              validation_errors = validate_claims(fact_check)
-
-              if validation_errors:
-                  for issue in validation_errors:
-                      print(
-                          "FACT CHECK INDEX RETRY FAILED:",
-                          issue
-                      )
-
-                  raise RuntimeError(
-                      "原文の完全一致を確認できません。"
-                      "公開を中止します。"
-                  )
-
               print(
                   "FACT CHECK INDEX RETRY: PASSED"
               )
+
+              print(
+                  "VERIFIED CLAIM COUNT:",
+                  len(resolved_claims)
+              )
+
+              print(
+                  "VERIFIED SCRIPT LENGTH:",
+                  len(script)
+              )
+
+              for index, item in enumerate(
+                  fact_check["claims"],
+                  start=1
+              ):
+                  print(
+                      f"VERIFIED CLAIM {index}:",
+                      item["claim"]
+                  )
+                  print(
+                      f"VERIFIED SOURCE {index}:",
+                      item["evidence_quote"]
+                  )
 
               for index, item in enumerate(
                   fact_check["claims"],
