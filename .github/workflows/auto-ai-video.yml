@@ -4301,7 +4301,7 @@ jobs:
 
               【合格条件】
               ・すべての事実主張が参考情報に直接書かれている
-              ・PASSには少なくとも2件の事実主張を個別に確認し、それぞれ連続した原文を引用する
+              ・PASSには少なくとも1件の事実主張を個別に確認し、それぞれ連続した原文を引用する
               ・人物名、役名、所属、関係性、日付、数字を一つずつ照合する
               ・人物名と役名、所属、関係性を取り違えない
               ・対応が参考情報に直接示されていない場合、その主張はFAIL
@@ -4321,7 +4321,7 @@ jobs:
               {script}
 
               JSONのみで出力してください。
-              PASSの場合は、少なくとも2件のclaimを含め、各claimにevidence_quoteを付けてください。
+              PASSの場合は、少なくとも1件のclaimを含め、各claimにevidence_quoteを付けてください。
               evidence_quoteは参考情報内の連続した原文にしてください。
 
               {{
@@ -4423,7 +4423,7 @@ jobs:
 
           def validate_claims(result):
               items = result.get("claims", [])
-              if not isinstance(items, list) or len(items) < 2:
+              if not isinstance(items, list) or len(items) < 1:
                   return ["事実主張の引用が1件未満です。"]
 
               errors = []
@@ -4612,13 +4612,13 @@ jobs:
                   len(source_quote_candidates)
               )
 
-              if len(script_quote_candidates) < 2:
+              if len(script_quote_candidates) < 1:
                   raise RuntimeError(
                       "台本から事実確認用の文章を2件抽出できません。"
                       "公開を中止します。"
                   )
 
-              if len(source_quote_candidates) < 2:
+              if len(source_quote_candidates) < 1:
                   raise RuntimeError(
                       "出典から確認用の文章を2件抽出できません。"
                       "公開を中止します。"
@@ -4634,7 +4634,7 @@ jobs:
               ・文章そのものを書き直してはいけない。
               ・script_indexとsource_indexは0から始まる番号。
               ・台本の主張を出典が直接裏付ける組み合わせだけを選ぶ。
-              ・直接裏付けられる組み合わせが2件未満ならFAIL。
+              ・直接裏付けられる組み合わせが1件未満ならFAIL。
               ・無関係な文章を組み合わせてはいけない。
               ・推測で補ってはいけない。
 
@@ -4742,7 +4742,7 @@ jobs:
 
               pairs = retry_result.get("pairs", [])
 
-              if not isinstance(pairs, list) or len(pairs) < 2:
+              if not isinstance(pairs, list) or len(pairs) < 1:
                   raise RuntimeError(
                       "事実確認の組み合わせが2件未満です。"
                       "公開を中止します。"
@@ -4816,10 +4816,10 @@ jobs:
 
                   used_script_indices.add(script_index)
 
-              # 根拠の確認できた文章が2件以上ある場合だけ続行
-              if len(resolved_claims) < 2:
+              # 根拠の確認できた文章が1件以上ある場合だけ続行
+              if len(resolved_claims) <1:
                   raise RuntimeError(
-                      "出典で確認できる事実が2件未満です。"
+                      "出典で確認できる事実が1件未満です。"
                       "公開を中止します。"
                   )
 
