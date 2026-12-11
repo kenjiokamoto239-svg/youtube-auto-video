@@ -1313,7 +1313,18 @@ jobs:
           # サムネイル
           thumb = bg.copy()
           td = ImageDraw.Draw(thumb)
-          ty = 260 - len(title_lines) * 38
+
+          # タイトルを自動で折り返す
+          title_lines = textwrap.wrap(
+              topic,
+              width=12
+          )[:3]
+
+          if not title_lines:
+              title_lines = ["注目の話題"]
+
+          # 文字数に応じて配置を調整
+          ty = 260 - len(title_lines) * 45
 
           for line in title_lines:
               td.text(
