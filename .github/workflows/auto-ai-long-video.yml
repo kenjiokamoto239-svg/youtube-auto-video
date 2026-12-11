@@ -834,29 +834,8 @@ jobs:
                   f"音声の長さが想定外です: {duration:.1f}秒"
               )
 
-          # 16:9背景画像
+          # 16:9背景画像：テーマ別の5シーンを自動生成
           width, height = 1280, 720
-          bg = Image.new("RGB", (width, height))
-          pixels = bg.load()
-
-          for y in range(height):
-              for x in range(width):
-                  t = (x / width + y / height) / 2
-                  pixels[x, y] = (
-                      int(15 + 20 * t),
-                      int(25 + 25 * t),
-                      int(48 + 45 * t)
-                  )
-
-          draw = ImageDraw.Draw(bg)
-          draw.ellipse(
-              (850, -180, 1450, 420),
-              fill=(35, 65, 105)
-          )
-          draw.ellipse(
-              (-250, 470, 350, 1050),
-              fill=(25, 48, 82)
-          )
 
           font_path = (
               "/usr/share/fonts/opentype/noto/"
@@ -865,42 +844,343 @@ jobs:
           title_font = ImageFont.truetype(font_path, 54)
           small_font = ImageFont.truetype(font_path, 28)
 
-          draw.rounded_rectangle(
-              (65, 55, 1215, 665),
-              radius=28,
-              outline=(105, 145, 195),
-              width=3
-          )
+          topic_text = (genre + " " + topic).lower()
 
-          draw.text(
-              (100, 115),
-              genre,
-              font=small_font,
-              fill=(255, 210, 100)
-          )
+          if any(x in topic_text for x in [
+              "スマホ", "心理", "しぐさ", "人間関係", "記憶"
+          ]):
+              visual_type = "psychology"
+          elif any(x in topic_text for x in [
+              "恋愛", "カップル", "好きな人", "会話"
+          ]):
+              visual_type = "love"
+          elif any(x in topic_text for x in [
+              "栄養", "健康", "ビタミン", "鉄分", "食物"
+          ]):
+              visual_type = "health"
+          elif any(x in topic_text for x in [
+              "星座", "血液型", "占い"
+          ]):
+              visual_type = "stars"
+          elif any(x in topic_text for x in [
+              "ゲーム", "ドラクエ", "ポケモン",
+              "マリオ", "ゼルダ"
+          ]):
+              visual_type = "game"
+          else:
+              visual_type = "general"
 
-          title_lines = textwrap.wrap(topic, width=19)[:3]
-          y = 270 - len(title_lines) * 38
+          section_labels = [
+              "まずは結論",
+              "その理由を解説",
+              "身近な具体例",
+              "意外なポイント",
+              "最後に大切なこと"
+          ]
 
-          for line in title_lines:
-              draw.text(
-                  (100, y),
-                  line,
-                  font=title_font,
-                  fill=(255, 255, 255),
-                  stroke_width=2,
-                  stroke_fill=(10, 15, 25)
+          scene_paths = []
+
+          def draw_hero(draw, kind, variant):
+              cx = 970 + (variant - 2) * 13
+
+              # 背景に浮かぶ装飾
+              for j in range(7):
+                  x = 790 + ((j * 137 + variant * 41) % 420)
+                  y = 100 + ((j * 91 + variant * 53) % 490)
+                  draw.ellipse(
+                      (x, y, x + 15, y + 15),
+                      fill=(95, 145, 205)
+                  )
+
+              if kind == "psychology":
+                  # 人の頭と考えるイメージ
+                  draw.ellipse(
+                      (cx - 105, 175, cx + 105, 385),
+                      fill=(245, 190, 155)
+                  )
+                  draw.arc(
+                      (cx - 135, 325, cx + 135, 620),
+                      180, 360,
+                      fill=(100, 175, 225),
+                      width=38
+                  )
+                  draw.ellipse(
+                      (cx - 65, 245, cx - 40, 270),
+                      fill=(30, 40, 65)
+                  )
+                  draw.ellipse(
+                      (cx + 40, 245, cx + 65, 270),
+                      fill=(30, 40, 65)
+                  )
+                  draw.arc(
+                      (cx - 42, 260, cx + 42, 330),
+                      20, 150,
+                      fill=(130, 65, 65),
+                      width=6
+                  )
+                  draw.rounded_rectangle(
+                      (cx + 100, 105, cx + 260, 195),
+                      radius=25,
+                      fill=(255, 215, 110)
+                  )
+                  draw.ellipse(
+                      (cx + 125, 130, cx + 145, 150),
+                      fill=(40, 55, 90)
+                  )
+                  draw.ellipse(
+                      (cx + 165, 130, cx + 185, 150),
+                      fill=(40, 55, 90)
+                  )
+                  draw.ellipse(
+                      (cx + 205, 130, cx + 225, 150),
+                      fill=(40, 55, 90)
+                  )
+
+              elif kind == "love":
+                  # 会話する2人
+                  for dx, color in [
+                      (-115, (245, 185, 150)),
+                      (105, (180, 205, 245))
+                  ]:
+                      draw.ellipse(
+                          (cx + dx - 65, 210,
+                           cx + dx + 65, 340),
+                          fill=color
+                      )
+                      draw.rounded_rectangle(
+                          (cx + dx - 95, 340,
+                           cx + dx + 95, 570),
+                          radius=65,
+                          fill=(100, 160, 220)
+                      )
+
+                  draw.rounded_rectangle(
+                      (cx - 125, 90, cx + 105, 175),
+                      radius=25,
+                      fill=(255, 220, 140)
+                  )
+                  draw.ellipse(
+                      (cx - 80, 120, cx - 60, 140),
+                      fill=(50, 65, 100)
+                  )
+                  draw.ellipse(
+                      (cx - 30, 120, cx - 10, 140),
+                      fill=(50, 65, 100)
+                  )
+                  draw.ellipse(
+                      (cx + 20, 120, cx + 40, 140),
+                      fill=(50, 65, 100)
+                  )
+
+              elif kind == "health":
+                  # 食べ物・栄養のイラスト
+                  draw.ellipse(
+                      (cx - 210, 360, cx + 210, 565),
+                      fill=(90, 165, 210)
+                  )
+                  draw.arc(
+                      (cx - 210, 290, cx + 210, 520),
+                      0, 180,
+                      fill=(220, 240, 255),
+                      width=18
+                  )
+
+                  fruits = [
+                      (-125, 270, (235, 90, 95)),
+                      (0, 210, (245, 190, 75)),
+                      (125, 270, (110, 190, 120)),
+                      (-50, 345, (245, 130, 100)),
+                      (75, 350, (235, 190, 90))
+                  ]
+
+                  for dx, y, color in fruits:
+                      draw.ellipse(
+                          (cx + dx - 48, y - 48,
+                           cx + dx + 48, y + 48),
+                          fill=color
+                      )
+                      draw.line(
+                          (cx + dx, y - 45,
+                           cx + dx + 15, y - 70),
+                          fill=(100, 175, 100),
+                          width=8
+                      )
+
+              elif kind == "stars":
+                  # 星座・夜空
+                  star_points = [
+                      (cx - 160, 190),
+                      (cx - 35, 110),
+                      (cx + 85, 225),
+                      (cx + 190, 135),
+                      (cx + 125, 405),
+                      (cx - 70, 470)
+                  ]
+
+                  for j in range(len(star_points) - 1):
+                      draw.line(
+                          (*star_points[j],
+                           *star_points[j + 1]),
+                          fill=(140, 180, 245),
+                          width=5
+                      )
+
+                  for x, y in star_points:
+                      draw.ellipse(
+                          (x - 18, y - 18, x + 18, y + 18),
+                          fill=(255, 220, 125)
+                      )
+
+                  draw.ellipse(
+                      (cx - 65, 260, cx + 65, 390),
+                      outline=(245, 205, 125),
+                      width=12
+                  )
+
+              elif kind == "game":
+                  # ゲームコントローラー
+                  draw.rounded_rectangle(
+                      (cx - 220, 235, cx + 220, 465),
+                      radius=95,
+                      fill=(115, 155, 225)
+                  )
+                  draw.rounded_rectangle(
+                      (cx - 160, 290, cx - 40, 320),
+                      radius=12,
+                      fill=(35, 45, 75)
+                  )
+                  draw.rounded_rectangle(
+                      (cx - 105, 245, cx - 75, 365),
+                      radius=12,
+                      fill=(35, 45, 75)
+                  )
+
+                  for dx, dy, color in [
+                      (95, 285, (245, 105, 110)),
+                      (155, 330, (255, 210, 100)),
+                      (95, 375, (110, 215, 160))
+                  ]:
+                      draw.ellipse(
+                          (cx + dx - 19, dy - 19,
+                           cx + dx + 19, dy + 19),
+                          fill=color
+                      )
+
+              else:
+                  # 汎用の知識・会話イラスト
+                  draw.rounded_rectangle(
+                      (cx - 190, 160, cx + 120, 350),
+                      radius=45,
+                      fill=(110, 165, 225)
+                  )
+                  draw.polygon(
+                      [(cx - 110, 345),
+                       (cx - 160, 405),
+                       (cx - 50, 350)],
+                      fill=(110, 165, 225)
+                  )
+                  draw.rounded_rectangle(
+                      (cx - 50, 390, cx + 235, 555),
+                      radius=40,
+                      fill=(255, 210, 115)
+                  )
+
+          for scene_index in range(5):
+              bg = Image.new("RGB", (width, height))
+              draw = ImageDraw.Draw(bg)
+
+              # 明るさを持たせた青系グラデーション
+              for y in range(height):
+                  t = y / height
+                  color = (
+                      int(20 + 25 * t),
+                      int(35 + 35 * t),
+                      int(75 + 65 * t)
+                  )
+                  draw.line(
+                      (0, y, width, y),
+                      fill=color
+                  )
+
+              # シーンごとに装飾の位置を変える
+              draw.ellipse(
+                  (850 + scene_index * 12, -150,
+                   1420 + scene_index * 12, 420),
+                  fill=(35, 75, 130)
               )
-              y += 88
 
-          draw.text(
-              (100, 585),
-              "知ると見方が変わる、今日の話。",
-              font=small_font,
-              fill=(190, 210, 235)
-          )
+              draw.ellipse(
+                  (-200, 480 - scene_index * 15,
+                   400, 1000 - scene_index * 15),
+                  fill=(30, 65, 115)
+              )
 
+              # 読みやすい情報パネル
+              draw.rounded_rectangle(
+                  (55, 55, 1225, 665),
+                  radius=32,
+                  fill=(19, 35, 67),
+                  outline=(105, 155, 220),
+                  width=3
+              )
+
+              draw.text(
+                  (90, 95),
+                  genre,
+                  font=small_font,
+                  fill=(255, 215, 115)
+              )
+
+              draw.text(
+                  (90, 165),
+                  section_labels[scene_index],
+                  font=title_font,
+                  fill=(255, 255, 255)
+              )
+
+              draw.rounded_rectangle(
+                  (90, 265, 620, 272),
+                  radius=4,
+                  fill=(85, 145, 210)
+              )
+
+              # テーマに合った大きなイラスト
+              draw_hero(
+                  draw,
+                  visual_type,
+                  scene_index
+              )
+
+              # 5場面の進行表示
+              for j in range(5):
+                  color = (
+                      (255, 205, 105)
+                      if j == scene_index
+                      else (75, 100, 145)
+                  )
+                  draw.rounded_rectangle(
+                      (90 + j * 95, 590,
+                       165 + j * 95, 600),
+                      radius=5,
+                      fill=color
+                  )
+
+              scene_path = WORK / (
+                  f"background_{scene_index + 1}.jpg"
+              )
+
+              bg.save(scene_path, quality=94)
+              scene_paths.append(scene_path)
+
+          if len(scene_paths) != 5:
+              raise RuntimeError("背景シーン生成に失敗しました")
+
+          # 既存のサムネイル処理用
+          bg = Image.open(scene_paths[0]).convert("RGB")
           bg.save(WORK / "background.jpg", quality=95)
+
+          print("LONG VIDEO VISUALS: 5 SCENES GENERATED")
+          print("VISUAL TYPE:", visual_type)
 
           # 字幕作成
           def ass_time(seconds):
@@ -932,8 +1212,7 @@ jobs:
               "",
               "[V4+ Styles]",
               "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-              "Style: Default,Noto Sans CJK JP,38,&H00FFFFFF,&H0000FFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,90,90,55,1",
-              "",
+              "Style: Default,Noto Sans CJK JP,34,&H00FFFFFF,&H0000FFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,4,2,2,90,90,90,1",
               "[Events]",
               "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
           ]
@@ -959,31 +1238,77 @@ jobs:
               encoding="utf-8-sig"
           )
 
-          # 動画生成
-          subprocess.run(
-              [
-                  "ffmpeg", "-y",
+          # 5つの背景シーンを動画にする
+          scene_duration = duration / len(scene_paths)
+
+          ffmpeg_command = [
+              "ffmpeg",
+              "-y"
+          ]
+
+          for scene_path in scene_paths:
+              ffmpeg_command.extend([
                   "-loop", "1",
-                  "-i", str(WORK / "background.jpg"),
-                  "-i", str(audio),
-                  "-t", str(duration),
-                  "-vf",
-                  "zoompan=z='min(zoom+0.00015,1.06)':d=1:"
-                  "s=1280x720:fps=30,"
-                  "subtitles=work/subtitles.ass",
-                  "-c:v", "libx264",
-                  "-preset", "veryfast",
-                  "-pix_fmt", "yuv420p",
-                  "-r", "30",
-                  "-c:a", "aac",
-                  "-b:a", "192k",
-                  "-shortest",
-                  "-movflags", "+faststart",
-                  str(WORK / "video.mp4")
-              ],
+                  "-t", f"{scene_duration:.3f}",
+                  "-i", str(scene_path)
+              ])
+
+          audio_index = len(scene_paths)
+
+          ffmpeg_command.extend([
+              "-i", str(audio)
+          ])
+
+          filters = []
+
+          for i in range(len(scene_paths)):
+              filters.append(
+                  f"[{i}:v]"
+                  "zoompan="
+                  "z='min(zoom+0.00022,1.07)':"
+                  "d=1:"
+                  "s=1280x720:"
+                  "fps=30,"
+                  "setsar=1"
+                  f"[v{i}]"
+              )
+
+          concat_inputs = "".join(
+              f"[v{i}]"
+              for i in range(len(scene_paths))
+          )
+
+          filters.append(
+              concat_inputs
+              + f"concat=n={len(scene_paths)}:v=1:a=0,"
+              + "subtitles=work/subtitles.ass"
+              + "[vout]"
+          )
+
+          ffmpeg_command.extend([
+              "-filter_complex",
+              ";".join(filters),
+              "-map", "[vout]",
+              "-map", f"{audio_index}:a:0",
+              "-t", str(duration),
+              "-c:v", "libx264",
+              "-preset", "veryfast",
+              "-pix_fmt", "yuv420p",
+              "-r", "30",
+              "-c:a", "aac",
+              "-b:a", "192k",
+              "-shortest",
+              "-movflags", "+faststart",
+              str(WORK / "video.mp4")
+          ])
+
+          subprocess.run(
+              ffmpeg_command,
               check=True,
               timeout=2400
           )
+
+          print("LONG VIDEO RENDER: 5 SCENES SUCCESS")
 
           # サムネイル
           thumb = bg.copy()
