@@ -3598,22 +3598,66 @@ jobs:
           """
 
           
+          # 台本生成：Ollamaエラー対策付き
+          ollama_url = "http://127.0.0.1:11434/api/generate"
+
+          print("SCRIPT GENERATION: START")
+          print("OLLAMA MODEL:", model)
+          print("PROMPT LENGTH:", len(prompt))
+
           response = requests.post(
-              "http://127.0.0.1:11434/api/generate",
+              ollama_url,
               json={
                   "model": model,
                   "prompt": prompt,
                   "stream": False,
                   "options": {
                       "temperature": 0.65,
-                       "num_predict": 256
+                      "num_predict": 256,
+                      "num_ctx": 8192
                   }
               },
               timeout=900
           )
 
+          if response.status_code == 400:
+              print(
+                  "OLLAMA FIRST REQUEST ERROR:",
+                  response.text[:2000]
+              )
 
-          response.raise_for_status()
+              print("SCRIPT GENERATION: RETRY")
+
+              retry_prompt = (
+                  prompt[:3500]
+                  + "\n\n"
+                  + prompt[-8500:]
+              )
+
+              response = requests.post(
+                  ollama_url,
+                  json={
+                      "model": model,
+                      "prompt": retry_prompt,
+                      "stream": False,
+                      "options": {
+                          "temperature": 0.4,
+                          "num_predict": 192,
+                          "num_ctx": 8192
+                      }
+                  },
+                  timeout=900
+              )
+
+          if not response.ok:
+              raise RuntimeError(
+                  "OLLAMA SCRIPT GENERATION FAILED: "
+                  + str(response.status_code)
+                  + " "
+                  + response.text[:2000]
+              )
+
+          print("SCRIPT GENERATION: SUCCESS")
 
           raw = strip_prompt_leakage(
               response.json().get("response", "")
